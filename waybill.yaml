@@ -1,0 +1,2124 @@
+# Waybill manifest for my Dispatcharr (AceStream lineup).
+#
+# How to edit:
+#   * One "- name:" block = one channel. channelNumber is its fixed number:
+#     deleting a channel leaves a gap, nothing else is renumbered. For a new
+#     channel use an unused number (put it wherever you like in the list).
+#   * A channel whose streams all disappear is kept, disabled and empty, with
+#     the same number, logo and EPG; it comes back on the next Apply that finds
+#     streams for it (keepEmptyChannels below).
+#   * "values" lists the stream names that feed that channel, after the
+#     "clean" steps (on DAZN F1) rewrite them: decorated letters (🄼🄾🅅...)
+#     turned into plain ones; emoji, "ES: ", quality tags, provider tags and
+#     notes like (SOLO EVENTOS) or "...af8" removed; and synonyms unified:
+#     MOVISTAR/M. -> "M+" (and "M+ Cine X" -> "M+ X", except Cine Español),
+#     La Liga/LALIGA/LaLiga TV -> "LaLiga",
+#     HYPERMOTION -> "LaLiga Hypermotion", LIGA (DE) CAMPEONES ->
+#     "M+ Liga de Campeones", (Deportes) Vamos -> "M+ Vamos", MOTO GP ->
+#     "MotoGP", FORMULA 1 -> "F1", DAZN BAR 1 -> "DAZN 1 Bar". So one value
+#     like "M+ LaLiga" matches "MOVISTAR LA LIGA FHD", "⚽M. LALIGA HDR", ...
+#     Matching ignores upper/lower case. Each channel's matcher is
+#     "- <<: *match" (the shared template) plus its own "values".
+#   * Stream order is by points: each stream adds up the points of its M3U
+#     account (priorities.m3u, on the profile below; a group or channel can
+#     add its own, also negative) and of its own feed (streamPriorities on the
+#     channel). Most points go first; picture quality only breaks ties.
+#     Scale: accounts 10..230 in steps of 10; -1000 sends a bad feed to the end.
+#     Feed keys are the start of AceStream ids (the part after "id=" in the
+#     stream URL; any part of the URL works, 12 characters are plenty), in
+#     quotes, so they pick one feed even when several share a name. Names in
+#     "values" decide which streams a channel gets; points only reorder them.
+#     If a feed's id changes, it loses its points and the Plan log warns.
+#   * setMetadata.name is the channel name you will see.
+#   * tvgId is the channel id in the dobleM guide
+#     (https://raw.githubusercontent.com/davidmuma/EPG_dobleM/master/guiatv.xml).
+#     Channels without tvgId have no match in that guide and fall back to
+#     whatever tvg-id their streams carry.
+#   * Deleting a block stops Waybill managing that channel; Apply (upsert)
+#     leaves it in Dispatcharr as it was. Delete it there too if you want it gone.
+#   * Channel order (numbers 1..N follow it; renumber only on purpose):
+#       1. DAZN: motor, then football, then the rest
+#       2. Movistar Deportes: football first, then the rest
+#       3. Deportes (rest of sports): motor, then football, then the rest
+#       4. Movistar Plus+ (non-sports)
+#       5. Cine (other film channels)
+#       6. Otros: series, then documentaries, then the TDT themed channels
+#       7. Generalistas (La 1, La 2, Cuatro, La Sexta, 24 Horas) at the end
+#
+#   * tags: [tdt] marks free-to-air channels; the profile's excludeTags keeps
+#     them (same number, streams, EPG) but disabled. Another profile can start
+#     "from: todo" and enable them (excludeTags: []).
+#
+#   * epgSchedule (on the DAZN and Movistar Deportes groups) disables a
+#     channel in the profile while the guide shows filler, and enables it again
+#     when a real programme starts. It needs Apply to run regularly (your API
+#     call, or the plugin's "Auto-apply every (minutes)" setting). A channel
+#     without guide data is left enabled.
+#
+# Always run Plan first, read the log, then Apply (upsert mode).
+
+kind: WaybillConfig
+version: v1alpha1
+metadata:
+  name: mi-lista
+  description: DAZN, Movistar, deportes y resto desde AceStream
+
+spec:
+  profiles:
+    todo:                      # the Dispatcharr channel profile; channels are enabled in it
+      name: todo
+      keepEmptyChannels: true  # keep channels with no streams (disabled) instead of dropping them
+      # Free-to-air (TDT) channels, tagged "tdt" below, are kept but disabled in
+      # this profile: they can be watched on normal TV. Remove a tag (or this
+      # line) to enable them again. Needs Waybill 1.16.0.
+      excludeTags: [tdt, sin_tvg_id]
+      # Put the best feed first once Dispatcharr has stream stats for them.
+      # Points per M3U account; points from the profile, group and channel add up
+      # and the stream with the most goes first. Picture quality (measured by
+      # Dispatcharr, not the name) only breaks ties. Needs Waybill 1.19.0.
+      orderStreamsBy: [priority, quality]
+      priorities:
+        m3u:
+          "iptv-collosbacanos": 230
+          "lp-shickat": 220
+          "ipfs-elcano-1": 210
+          "ipfs-elcano-2": 200
+          "lp-elcano": 190
+          "lp-tokyo": 180
+          "lp-euphorbia-helioscopia-2": 170
+          "lp-euphorbia-helioscopia": 160
+          "lp-ordonez": 150
+          "lp-mamandurrias": 140
+          "lp-icastresana": 130
+          "lp-nanobox": 120
+          "lp-nanostreams": 110
+          "lp-matteo": 100
+          "lp-culogarto": 90
+          "web-shickat": 80
+          "ipfs-mix": 70
+          "lp-mix": 60
+          "iptv-solanaflix": 50
+          "iptv-mtr3": 40
+          "iptv-mtr3-2": 30
+          "ipfs-new-era": 20
+          "iptv-ordonez": 10
+      groups:
+
+        # ── DAZN ───────────────────────────────────────────────────────
+        dazn:
+          name: "DAZN"
+          # Disable the channel while the guide shows filler, and enable it again
+          # when a real programme starts. Filler in the dobleM guide is a title
+          # that is just the channel's name ("M+ LALIGA 2", "DAZN Baloncesto",
+          # "Movistar Liga de Campeones"), "Disfruta de DAZN ..." or
+          # "Próximo partido: ...". Reused below (*relleno).
+          epgSchedule: &relleno
+            action: drop
+            before: 95m
+            after: 95m
+            matchers:
+              - type: regex
+                pattern: "^(Disfruta de DAZN|Próximo partido:|(M\\+ (Liga de Campeones|LALIGA|Deportes|Baloncesto|Vamos|Golf)|DAZN (LaLiga|Baloncesto|MotoGP)|LALIGA TV HYPERMOTION|Movistar Liga de Campeones)( \\d+)?$)"
+          members:
+
+            - name: "DAZN F1"
+              channelNumber: 1
+              streamPriorities:
+                "c8ad94585fbe": -1000  # en ingles
+              matchers:
+                # Template "match": exactMatch + the "clean" chain. Every other
+                # channel reuses it with "<<: *match" and only sets its values.
+                - &match
+                  type: exactMatch
+                  values: ["DAZN F1"]
+                  # Only affects matching; the visible name comes from setMetadata.
+                  # Stream names are rewritten by these steps before comparing,
+                  # so "values" use the rewritten form (e.g. "M+ ..." not "MOVISTAR ...").
+                  transformers:
+                    # decorated letters to plain text: 🄼🄾🅅🄸🅂🅃🄰🅁 -> MOVISTAR (before removing emoji)
+                    - type: normalizeUnicode
+                      field: name
+                    # remove emoji and flags (🇪🇸, ⚽, 🔹, ...)
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: "[\\U0001F000-\\U0001FAFF\\u2600-\\u27BF\\u2B00-\\u2BFF\\u2190-\\u21FF\\u2300-\\u23FF\\u25A0-\\u25C7\\u25C9-\\u25FF\\u22C6\\uFE0F\\u200D\\u20E3]"
+                      replacement: " "
+                    # remove a country prefix: "ES: ", "ES| ", "|ES|", "(ES)", "[ES]",
+                    # "ESP | ", "ES-C| ", "ES-DG| "
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: '^\s*(?:[(\[|]\s*[A-Z]{2}\s*[)\]|]\s*[:|]?|[A-Z]{2,3}(?:-[A-Z]{1,2})?\s*[:|◈])\s*'
+                      replacement: ""
+                    # remove "En pruebas" tag: "(En pruebas)", "[EN PRUEBAS]", "|en pruebas|"
+                    # with dash too: "- (En pruebas)", "-[EN PRUEBAS]", "-   |en pruebas|"
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: '(?i)\s*-*\s*[(\[|]\s*en\s+pruebas\s*[)\]|]'
+                      replacement: ""
+                    # remove a source prefix: "CINE | ", "ᴏʀᴀɴɢᴇ | ", "M+ | "
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: "(?i)^\\s*(CINE|ᴏʀᴀɴɢᴇ|ORANGE|M\\+)\\s*\\|\\s*"
+                      replacement: ""
+                    # remove a leading "#": "#VAMOS"
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: "^\\s*#\\s*"
+                      replacement: ""
+                    # "Liga de Campeones 2K" -> "Liga de Campeones 2" (K after the number is not 4K)
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: "(?i)(Liga de Campeones \\d+)K\\b"
+                      replacement: "$1"
+                    # remove quality tags
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: "(?i)\\b(FHDP|FHD|UHD|HDR|HD|SDP|SD|4K|HEVC|2160p|1080p|1080i|720p|576p|480p)\\b"
+                      replacement: ""
+                    # remove bracketed tags left over: "[480p]" (now "[]"), "[4K-Q]", "[LIVEEVENT]"
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: "\\s*\\[[^\\[\\]]*(?:\\[[^\\[\\]]*\\][^\\[\\]]*)*\\]"
+                      replacement: ""
+                    # remove credits: "| Credit: LaLiga"
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: "(?i)\\s*\\|\\s*Credit:.*$"
+                      replacement: ""
+                    # collapse repeated spaces
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: "\\s{2,}"
+                      replacement: " "
+                    # new algo
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: "(?i)- +New (Loop|Era).*"
+                      replacement: ""
+                    # NEW ERA, etc tags
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: "-->.*$"
+                      replacement: ""
+                    # shickat
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: "(?i)Shickat.*$"
+                      replacement: ""
+                    # lo de elcano
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: "- ?-.*"
+                      replacement: ""
+                    # remove a short hash at the end: "...af8"
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: "\\s*\\.{3}[0-9a-f]{3}\\s*$"
+                      replacement: ""
+                    # remove notes: (SOLO EVENTOS), (DETENIDO)
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: "(?i)\\s*\\((SOLO EVENTOS|DETENIDO)\\)"
+                      replacement: ""
+                    # remove source tags: "| SAT", "(SAT.)", "(LOW)", "(Fibra)", "(down)", "| FIBRA", "| M.A."
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: "(?i)\\s*\\|\\s*(SAT|FIBRA|M\\.A)\\.?(?=\\s|$)|\\s*\\(\\s*(SAT|LOW|FIBRA|DOWN)\\.?\\s*\\)"
+                      replacement: ""
+                    # remove an option tag: "DAZN F1 OP 1"
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: "(?i)\\s+OP\\s*\\d+\\s*$"
+                      replacement: ""
+                    # "SKY SHOWTIME|1" -> "SKY SHOWTIME 1"
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: "\\s*\\|\\s*(?=\\d+\\s*$)"
+                      replacement: " "
+                    # Federacion con acento
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: "(?i)Federacion"
+                      replacement: "Federación"
+                    # Short Nat Geo Wild name
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: "(?i)National Geogra(ph|f)ic Wild"
+                      replacement: "Nat Geo Wild"
+                    # remove credits: "by @someone"
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: "(?i)\\s+by\\s+@\\S+.*$"
+                      replacement: ""
+                    # remove trailing asterisks
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: "\\*+\\s*$"
+                      replacement: ""
+                    # remove provider tags at the end: Spain, TVE, (ES)
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: "(?i)\\s+(Spain|TVE|\\(ES\\))\\s*$"
+                      replacement: ""
+                    # collapse repeated spaces
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: "\\s{2,}"
+                      replacement: " "
+                    # trim both ends
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: "^\\s+|\\s+$"
+                      replacement: ""
+                    # synonym: "ACCION por M+", "CINE ESPAÑOL | M+" -> "M+ ACCION", "M+ CINE ESPAÑOL"
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: "(?i)^(.+?)(?:\\s+por\\s+|\\s*\\|\\s*)M\\+$"
+                      replacement: "M+ $1"
+                    # synonym: MOVISTAR ... / M. ... / M.ACCION -> M+ ...
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: "(?i)^(MOVISTAR\\s+|M\\.\\s*)"
+                      replacement: "M+ "
+                    # synonym: "M Liga de Campeones" -> "M+ Liga de Campeones"
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: "(?i)^M\\s+(?=Liga de Campeones\\b|LaLiga\\b)"
+                      replacement: "M+ "
+                    # synonym: M+Comedia -> M+ Comedia
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: "(?i)^M\\+(?=\\S)"
+                      replacement: "M+ "
+                    # synonym: M+ Cine Comedia -> M+ Comedia (but keep "M+ Cine Español",
+                    # whose real name has "Cine")
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: "(?i)^M\\+ Cine\\s+(?!Espa)"
+                      replacement: "M+ "
+                    # synonym: LA LIGA / LALIGA / LaLiga TV -> LaLiga
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: "(?i)\\bLA\\s?LIGA(\\s+TV)?\\b"
+                      replacement: "LaLiga"
+                    # synonym: disguised names "DZN L.L!G 2", "DZN L@L!G@" -> "DAZN LaLiga 2", "DAZN LaLiga"
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: "(?i)^DZN\\b"
+                      replacement: "DAZN"
+                    # (LaLiga part of the line above)
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: "(?i)(?<!\\w)L[.@]?L[!i1]G[@a]?(?!\\w)"
+                      replacement: "LaLiga"
+                    # synonym: M+ LIGA 2 -> M+ LaLiga 2
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: "(?i)^(M\\+|DAZN) LIGA(?=\\s+\\d|$)"
+                      replacement: "$1 LaLiga"
+                    # synonym: (LIGA / LALIGA TV) HYPERMOTION ... -> LaLiga Hypermotion ...
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: "(?i)^((La)?LIGA\\s+)?HYPERMOTION\\b"
+                      replacement: "LaLiga Hypermotion"
+                    # synonym: LaLiga Hypermotion M2 -> LaLiga Hypermotion 2
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: "(?i)^(LaLiga Hypermotion) M(\\d+)$"
+                      replacement: "$1 $2"
+                    # synonym: LIGA (DE) CAMPEONES ... -> M+ Liga de Campeones ...
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: "(?i)^LIGA (DE )?CAMPEONES\\b"
+                      replacement: "M+ Liga de Campeones"
+                    # synonym: M+ LCAMPEONES ... -> M+ Liga de Campeones ...
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: "(?i)^(M\\+ )?L\\.?\\s?CAMPEONES\\b"
+                      replacement: "M+ Liga de Campeones"
+                    # synonym: BALONCESTO POR M+ 1 -> M+ Baloncesto 1
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: "(?i)^BALONCESTO POR M\\+(?=\\s|$)"
+                      replacement: "M+ Baloncesto"
+                    # synonym: Vamos / M+ Deportes Vamos -> M+ Vamos
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: "(?i)^(M\\+ )?(Deportes )?Vamos\\b"
+                      replacement: "M+ Vamos"
+                    # synonym: MOTO GP -> MotoGP
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: "(?i)\\bMOTO\\s*GP\\b"
+                      replacement: "MotoGP"
+                    # synonym: FORMULA 1 -> F1
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: "(?i)\\bF[OÓ]RMULA\\s*1\\b"
+                      replacement: "F1"
+                    # synonym: DAZN BAR 1 -> DAZN 1 Bar
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: "(?i)^DAZN BAR (\\d+)"
+                      replacement: "DAZN $1 Bar"
+              transformers:
+                - type: setMetadata
+                  name: "DAZN F1"
+                  tvgId: "DAZN F1 HD"
+
+            - name: "DAZN MotoGP"
+              channelNumber: 2
+              streamPriorities:
+                "11cbb5346d28": -1000  # da señal pero en una carrera se veia el placeholder en vez de la carrera
+              matchers:
+                - <<: *match
+                  values: ["DAZN MotoGP"]
+              transformers:
+                - type: setMetadata
+                  name: "DAZN MotoGP"
+                  tvgId: "DAZN MotoGP"
+
+            - name: "DAZN LaLiga"
+              channelNumber: 3
+              matchers:
+                - <<: *match
+                  values: ["DAZN LaLiga 1", "DAZN LaLiga"]
+              transformers:
+                - type: setMetadata
+                  name: "DAZN LaLiga"
+                  tvgId: "DAZN LaLiga HD"
+
+            - name: "DAZN LaLiga 2"
+              channelNumber: 4
+              matchers:
+                - <<: *match
+                  values: ["DAZN LaLiga 2"]
+              transformers:
+                - type: setMetadata
+                  name: "DAZN LaLiga 2"
+                  tvgId: "DAZN LaLiga 2 HD"
+
+            - name: "DAZN LaLiga 3"
+              channelNumber: 5
+              matchers:
+                - <<: *match
+                  values: ["DAZN LaLiga 3"]
+              transformers:
+                - type: setMetadata
+                  name: "DAZN LaLiga 3"
+                  tvgId: "DAZN LaLiga 3"
+
+            - name: "DAZN LaLiga 4"
+              channelNumber: 6
+              matchers:
+                - <<: *match
+                  values: ["DAZN LaLiga 4"]
+              transformers:
+                - type: setMetadata
+                  name: "DAZN LaLiga 4"
+                  tvgId: "DAZN LaLiga 4"
+
+            - name: "DAZN LaLiga 5"
+              channelNumber: 7
+              matchers:
+                - <<: *match
+                  values: ["DAZN LaLiga 5"]
+              transformers:
+                - type: setMetadata
+                  name: "DAZN LaLiga 5"
+                  tvgId: "DAZN LaLiga 5"
+
+            - name: "DAZN LaLiga 6"
+              channelNumber: 8
+              matchers:
+                - <<: *match
+                  values: ["DAZN LaLiga 6"]
+              transformers:
+                - type: setMetadata
+                  name: "DAZN LaLiga 6"
+                  tvgId: "DAZN LaLiga 6"
+
+            - name: "DAZN FIFA 1"
+              channelNumber: 9
+              matchers:
+                - <<: *match
+                  values: ["DAZN FIFA 1"]
+              transformers:
+                - type: setMetadata
+                  name: "DAZN FIFA 1"
+
+            - name: "DAZN FIFA 2"
+              channelNumber: 10
+              matchers:
+                - <<: *match
+                  values: ["DAZN FIFA 2"]
+              transformers:
+                - type: setMetadata
+                  name: "DAZN FIFA 2"
+
+            - name: "DAZN FIFA 3"
+              channelNumber: 11
+              matchers:
+                - <<: *match
+                  values: ["DAZN FIFA 3"]
+              transformers:
+                - type: setMetadata
+                  name: "DAZN FIFA 3"
+
+            - name: "DAZN FIFA 4"
+              channelNumber: 12
+              matchers:
+                - <<: *match
+                  values: ["DAZN FIFA 4"]
+              transformers:
+                - type: setMetadata
+                  name: "DAZN FIFA 4"
+
+            - name: "DAZN 1"
+              channelNumber: 13
+              matchers:
+                - <<: *match
+                  values: ["DAZN 1"]
+              transformers:
+                - type: setMetadata
+                  name: "DAZN 1"
+                  tvgId: "DAZN 1 HD"
+
+            - name: "DAZN 2"
+              channelNumber: 14
+              matchers:
+                - <<: *match
+                  values: ["DAZN 2"]
+              transformers:
+                - type: setMetadata
+                  name: "DAZN 2"
+                  tvgId: "DAZN 2 HD"
+
+            - name: "DAZN 3"
+              channelNumber: 15
+              matchers:
+                - <<: *match
+                  values: ["DAZN 3"]
+              transformers:
+                - type: setMetadata
+                  name: "DAZN 3"
+                  tvgId: "DAZN 3 HD"
+
+            - name: "DAZN 4"
+              channelNumber: 16
+              matchers:
+                - <<: *match
+                  values: ["DAZN 4"]
+              transformers:
+                - type: setMetadata
+                  name: "DAZN 4"
+                  tvgId: "DAZN 4 HD"
+
+            - name: "DAZN 1 Bar"
+              channelNumber: 17
+              matchers:
+                - <<: *match
+                  values: ["DAZN 1 Bar"]
+              transformers:
+                - type: setMetadata
+                  name: "DAZN 1 Bar"
+                  tvgId: "DAZN 1 BAR"
+
+            - name: "DAZN 2 Bar"
+              channelNumber: 18
+              matchers:
+                - <<: *match
+                  values: ["DAZN 2 Bar"]
+              transformers:
+                - type: setMetadata
+                  name: "DAZN 2 Bar"
+                  tvgId: "DAZN 2 BAR"
+
+            - name: "DAZN Baloncesto"
+              channelNumber: 19
+              matchers:
+                - <<: *match
+                  values: ["DAZN Baloncesto", "DAZN Baloncesto 1"]
+              transformers:
+                - type: setMetadata
+                  name: "DAZN Baloncesto"
+                  tvgId: "DAZN Baloncesto"
+
+            - name: "DAZN Baloncesto 2"
+              channelNumber: 20
+              matchers:
+                - <<: *match
+                  values: ["DAZN Baloncesto 2"]
+              transformers:
+                - type: setMetadata
+                  name: "DAZN Baloncesto 2"
+                  tvgId: "DAZN Baloncesto 2"
+
+            - name: "DAZN Baloncesto 3"
+              channelNumber: 21
+              matchers:
+                - <<: *match
+                  values: ["DAZN Baloncesto 3"]
+              transformers:
+                - type: setMetadata
+                  name: "DAZN Baloncesto 3"
+                  tvgId: "DAZN Baloncesto 3"
+
+        # ── Movistar Deportes ──────────────────────────────────────────
+        movistar_deportes:
+          name: "Movistar Deportes"
+          # Same filler rule as DAZN.
+          epgSchedule: *relleno
+          members:
+
+            - name: "M+ LaLiga"
+              channelNumber: 22
+              streamPriorities:
+                "6e031aed136b": -1000  # imagen estatica de iptv
+              matchers:
+                - <<: *match
+                  values: ["M+ LaLiga", "M+ LaLiga 1", "M+ PLUS LaLiga"]
+              transformers:
+                - type: setMetadata
+                  name: "M+ LaLiga"
+                  tvgId: "M+ LaLiga HD"
+
+            - name: "M+ LaLiga 2"
+              channelNumber: 23
+              matchers:
+                - <<: *match
+                  values: ["M+ LaLiga 2"]
+              transformers:
+                - type: setMetadata
+                  name: "M+ LaLiga 2"
+                  tvgId: "M+ LaLiga 2 HD"
+
+            - name: "M+ LaLiga 3"
+              channelNumber: 24
+              matchers:
+                - <<: *match
+                  values: ["M+ LaLiga 3"]
+              transformers:
+                - type: setMetadata
+                  name: "M+ LaLiga 3"
+                  tvgId: "M+ LaLiga 3 HD"
+
+            - name: "M+ LaLiga 4"
+              channelNumber: 25
+              matchers:
+                - <<: *match
+                  values: ["M+ LaLiga 4"]
+              transformers:
+                - type: setMetadata
+                  name: "M+ LaLiga 4"
+                  tvgId: "M+ LaLiga 4"
+
+            - name: "M+ LaLiga 5"
+              tags: [sin_tvg_id]
+              channelNumber: 26
+              matchers:
+                - <<: *match
+                  values: ["M+ LaLiga 5"]
+              transformers:
+                - type: setMetadata
+                  name: "M+ LaLiga 5"
+                  tvgId: "M+ LaLiga 5"
+
+            - name: "M+ LaLiga 6"
+              tags: [sin_tvg_id]
+              channelNumber: 27
+              matchers:
+                - <<: *match
+                  values: ["M+ LaLiga 6"]
+              transformers:
+                - type: setMetadata
+                  name: "M+ LaLiga 6"
+                  tvgId: "M+ LaLiga 6"
+
+            - name: "M+ LaLiga 7"
+              tags: [sin_tvg_id]
+              channelNumber: 28
+              matchers:
+                - <<: *match
+                  values: ["M+ LaLiga 7"]
+              transformers:
+                - type: setMetadata
+                  name: "M+ LaLiga 7"
+
+            - name: "M+ LaLiga 8"
+              tags: [sin_tvg_id]
+              channelNumber: 29
+              matchers:
+                - <<: *match
+                  values: ["M+ LaLiga 8"]
+              transformers:
+                - type: setMetadata
+                  name: "M+ LaLiga 8"
+
+            - name: "M+ LaLiga 9"
+              tags: [sin_tvg_id]
+              channelNumber: 30
+              matchers:
+                - <<: *match
+                  values: ["M+ LaLiga 9"]
+              transformers:
+                - type: setMetadata
+                  name: "M+ LaLiga 9"
+
+            - name: "M+ LaLiga 10"
+              tags: [sin_tvg_id]
+              channelNumber: 31
+              matchers:
+                - <<: *match
+                  values: ["M+ LaLiga 10"]
+              transformers:
+                - type: setMetadata
+                  name: "M+ LaLiga 10"
+
+            - name: "M+ LaLiga TV Bar"
+              channelNumber: 32
+              matchers:
+                - <<: *match
+                  values: ["M+ LaLiga Bar TV", "M+ LaLiga Bar", "LaLiga Bar", "LaLiga TV Bar"]
+              transformers:
+                - type: setMetadata
+                  name: "M+ LaLiga TV Bar"
+                  tvgId: "LaLiga TV BAR"
+
+            - name: "LaLiga Hypermotion"
+              channelNumber: 33
+              matchers:
+                - <<: *match
+                  values: ["LaLiga Hypermotion", "LaLiga Hypermotion 1"]
+              transformers:
+                - type: setMetadata
+                  name: "LaLiga Hypermotion"
+                  tvgId: "LaLiga TV Hypermotion HD"
+
+            - name: "LaLiga Hypermotion 2"
+              channelNumber: 34
+              matchers:
+                - <<: *match
+                  values: ["LaLiga Hypermotion 2"]
+              transformers:
+                - type: setMetadata
+                  name: "LaLiga Hypermotion 2"
+                  tvgId: "LaLiga TV Hypermotion 2"
+
+            - name: "LaLiga Hypermotion 3"
+              tags: [sin_tvg_id]
+              channelNumber: 35
+              matchers:
+                - <<: *match
+                  values: ["LaLiga Hypermotion 3"]
+              transformers:
+                - type: setMetadata
+                  name: "LaLiga Hypermotion 3"
+                  tvgId: "LaLiga TV Hypermotion 3"
+
+            - name: "LaLiga Hypermotion 4"
+              tags: [sin_tvg_id]
+              channelNumber: 36
+              matchers:
+                - <<: *match
+                  values: ["LaLiga Hypermotion 4"]
+              transformers:
+                - type: setMetadata
+                  name: "LaLiga Hypermotion 4"
+                  tvgId: "LaLiga TV Hypermotion 4"
+
+            - name: "LaLiga Hypermotion 5"
+              tags: [sin_tvg_id]
+              channelNumber: 37
+              matchers:
+                - <<: *match
+                  values: ["LaLiga Hypermotion 5"]
+              transformers:
+                - type: setMetadata
+                  name: "LaLiga Hypermotion 5"
+
+            - name: "LaLiga Hypermotion 6"
+              tags: [sin_tvg_id]
+              channelNumber: 38
+              matchers:
+                - <<: *match
+                  values: ["LaLiga Hypermotion 6"]
+              transformers:
+                - type: setMetadata
+                  name: "LaLiga Hypermotion 6"
+
+            - name: "LaLiga Hypermotion 7"
+              tags: [sin_tvg_id]
+              channelNumber: 39
+              matchers:
+                - <<: *match
+                  values: ["LaLiga Hypermotion 7"]
+              transformers:
+                - type: setMetadata
+                  name: "LaLiga Hypermotion 7"
+
+            - name: "LaLiga Hypermotion 8"
+              tags: [sin_tvg_id]
+              channelNumber: 40
+              matchers:
+                - <<: *match
+                  values: ["LaLiga Hypermotion 8"]
+              transformers:
+                - type: setMetadata
+                  name: "LaLiga Hypermotion 8"
+
+            - name: "LaLiga Hypermotion 9"
+              tags: [sin_tvg_id]
+              channelNumber: 41
+              matchers:
+                - <<: *match
+                  values: ["LaLiga Hypermotion 9"]
+              transformers:
+                - type: setMetadata
+                  name: "LaLiga Hypermotion 9"
+
+            - name: "LaLiga Hypermotion 10"
+              tags: [sin_tvg_id]
+              channelNumber: 42
+              matchers:
+                - <<: *match
+                  values: ["LaLiga Hypermotion 10"]
+              transformers:
+                - type: setMetadata
+                  name: "LaLiga Hypermotion 10"
+
+            - name: "LaLiga Hypermotion 11"
+              tags: [sin_tvg_id]
+              channelNumber: 43
+              matchers:
+                - <<: *match
+                  values: ["LaLiga Hypermotion 11"]
+              transformers:
+                - type: setMetadata
+                  name: "LaLiga Hypermotion 11"
+
+            - name: "LaLiga Hypermotion 12"
+              tags: [sin_tvg_id]
+              channelNumber: 44
+              matchers:
+                - <<: *match
+                  values: ["LaLiga Hypermotion 12"]
+              transformers:
+                - type: setMetadata
+                  name: "LaLiga Hypermotion 12"
+
+            - name: "M+ Liga de Campeones"
+              channelNumber: 45
+              matchers:
+                - <<: *match
+                  values: ["M+ Liga de Campeones", "M+ Liga de Campeones 1"]
+              transformers:
+                - type: setMetadata
+                  name: "M+ Liga de Campeones"
+                  tvgId: "M+ Liga de Campeones HD"
+
+            - name: "M+ Liga de Campeones 2"
+              channelNumber: 46
+              matchers:
+                - <<: *match
+                  values: ["M+ Liga de Campeones 2"]
+              transformers:
+                - type: setMetadata
+                  name: "M+ Liga de Campeones 2"
+                  tvgId: "M+ Liga de Campeones 2 HD"
+
+            - name: "M+ Liga de Campeones 3"
+              channelNumber: 47
+              matchers:
+                - <<: *match
+                  values: ["M+ Liga de Campeones 3"]
+              transformers:
+                - type: setMetadata
+                  name: "M+ Liga de Campeones 3"
+                  tvgId: "M+ Liga de Campeones 3 HD"
+
+            - name: "M+ Liga de Campeones 4"
+              channelNumber: 48
+              matchers:
+                - <<: *match
+                  values: ["M+ Liga de Campeones 4"]
+              transformers:
+                - type: setMetadata
+                  name: "M+ Liga de Campeones 4"
+                  tvgId: "M+ Liga de Campeones 4"
+
+            - name: "M+ Liga de Campeones 5"
+              channelNumber: 49
+              matchers:
+                - <<: *match
+                  values: ["M+ Liga de Campeones 5"]
+              transformers:
+                - type: setMetadata
+                  name: "M+ Liga de Campeones 5"
+                  tvgId: "M+ Liga de Campeones 5"
+
+            - name: "M+ Liga de Campeones 6"
+              channelNumber: 50
+              matchers:
+                - <<: *match
+                  values: ["M+ Liga de Campeones 6"]
+              transformers:
+                - type: setMetadata
+                  name: "M+ Liga de Campeones 6"
+                  tvgId: "M+ Liga de Campeones 6"
+
+            - name: "M+ Liga de Campeones 7"
+              channelNumber: 51
+              matchers:
+                - <<: *match
+                  values: ["M+ Liga de Campeones 7"]
+              transformers:
+                - type: setMetadata
+                  name: "M+ Liga de Campeones 7"
+                  tvgId: "M+ Liga de Campeones 7"
+
+            - name: "M+ Liga de Campeones 8"
+              channelNumber: 52
+              matchers:
+                - <<: *match
+                  values: ["M+ Liga de Campeones 8"]
+              transformers:
+                - type: setMetadata
+                  name: "M+ Liga de Campeones 8"
+                  tvgId: "M+ Liga de Campeones 8"
+
+            - name: "M+ Liga de Campeones 9"
+              channelNumber: 53
+              matchers:
+                - <<: *match
+                  values: ["M+ Liga de Campeones 9"]
+              transformers:
+                - type: setMetadata
+                  name: "M+ Liga de Campeones 9"
+                  tvgId: "M+ Liga de Campeones 9"
+
+            - name: "M+ Liga de Campeones 10"
+              channelNumber: 54
+              matchers:
+                - <<: *match
+                  values: ["M+ Liga de Campeones 10"]
+              transformers:
+                - type: setMetadata
+                  name: "M+ Liga de Campeones 10"
+                  tvgId: "M+ Liga de Campeones 10"
+
+            - name: "M+ Liga de Campeones 11"
+              channelNumber: 55
+              matchers:
+                - <<: *match
+                  values: ["M+ Liga de Campeones 11"]
+              transformers:
+                - type: setMetadata
+                  name: "M+ Liga de Campeones 11"
+                  tvgId: "M+ Liga de Campeones 11"
+
+            - name: "M+ Liga de Campeones 12"
+              channelNumber: 56
+              matchers:
+                - <<: *match
+                  values: ["M+ Liga de Campeones 12"]
+              transformers:
+                - type: setMetadata
+                  name: "M+ Liga de Campeones 12"
+                  tvgId: "M+ Liga de Campeones 12"
+
+            - name: "M+ Liga de Campeones 13"
+              channelNumber: 57
+              matchers:
+                - <<: *match
+                  values: ["M+ Liga de Campeones 13"]
+              transformers:
+                - type: setMetadata
+                  name: "M+ Liga de Campeones 13"
+                  tvgId: "M+ Liga de Campeones 13"
+
+            - name: "M+ Deportes"
+              channelNumber: 58
+              streamPriorities:
+                "6e031aed136b": -1000  # imagen estatica de iptv
+              matchers:
+                - <<: *match
+                  values: ["M+ Deportes", "M+ Deportes 1"]
+              transformers:
+                - type: setMetadata
+                  name: "M+ Deportes"
+                  tvgId: "M+ Deportes HD"
+
+            - name: "M+ Deportes 2"
+              channelNumber: 59
+              streamPriorities:
+                "edd06f11e1ce": -1000  # deportes 1 cuando hay loop en deportes 2
+              matchers:
+                - <<: *match
+                  values: ["M+ Deportes 2"]
+              transformers:
+                - type: setMetadata
+                  name: "M+ Deportes 2"
+                  tvgId: "M+ Deportes 2 HD"
+
+            - name: "M+ Deportes 3"
+              channelNumber: 60
+              matchers:
+                - <<: *match
+                  values: ["M+ Deportes 3"]
+              transformers:
+                - type: setMetadata
+                  name: "M+ Deportes 3"
+                  tvgId: "M+ Deportes 3"
+
+            - name: "M+ Deportes 4"
+              channelNumber: 61
+              matchers:
+                - <<: *match
+                  values: ["M+ Deportes 4"]
+              transformers:
+                - type: setMetadata
+                  name: "M+ Deportes 4"
+                  tvgId: "M+ Deportes 4"
+
+            - name: "M+ Deportes 5"
+              channelNumber: 62
+              matchers:
+                - <<: *match
+                  values: ["M+ Deportes 5"]
+              transformers:
+                - type: setMetadata
+                  name: "M+ Deportes 5"
+                  tvgId: "M+ Deportes 5"
+
+            - name: "M+ Deportes 6"
+              channelNumber: 63
+              matchers:
+                - <<: *match
+                  values: ["M+ Deportes 6"]
+              transformers:
+                - type: setMetadata
+                  name: "M+ Deportes 6"
+                  tvgId: "M+ Deportes 6"
+
+            - name: "M+ Deportes 7"
+              channelNumber: 64
+              matchers:
+                - <<: *match
+                  values: ["M+ Deportes 7"]
+              transformers:
+                - type: setMetadata
+                  name: "M+ Deportes 7"
+                  tvgId: "M+ Deportes 7"
+
+            - name: "M+ Deportes 8"
+              channelNumber: 65
+              matchers:
+                - <<: *match
+                  values: ["M+ Deportes 8"]
+              transformers:
+                - type: setMetadata
+                  name: "M+ Deportes 8"
+                  tvgId: "M+ Deportes 8"
+
+            - name: "M+ Vamos"
+              channelNumber: 66
+              matchers:
+                - <<: *match
+                  values: ["M+ Vamos"]
+              transformers:
+                - type: setMetadata
+                  name: "M+ Vamos"
+                  tvgId: "M+ Vamos HD"
+
+            - name: "M+ Vamos 2"
+              channelNumber: 67
+              matchers:
+                - <<: *match
+                  values: ["M+ Vamos 2"]
+              transformers:
+                - type: setMetadata
+                  name: "M+ Vamos 2"
+                  tvgId: "M+ Vamos 2"
+
+            - name: "M+ Vamos 3"
+              channelNumber: 68
+              matchers:
+                - <<: *match
+                  values: ["M+ Vamos 3"]
+              transformers:
+                - type: setMetadata
+                  name: "M+ Vamos 3"
+                  tvgId: "M+ Vamos 3"
+
+            - name: "M+ Golf"
+              channelNumber: 69
+              matchers:
+                - <<: *match
+                  values: ["M+ Golf"]
+              transformers:
+                - type: setMetadata
+                  name: "M+ Golf"
+                  tvgId: "M+ Golf HD"
+
+            - name: "M+ Golf 2"
+              channelNumber: 70
+              matchers:
+                - <<: *match
+                  values: ["M+ Golf 2"]
+              transformers:
+                - type: setMetadata
+                  name: "M+ Golf 2"
+                  tvgId: "M+ Golf 2 HD"
+
+            - name: "M+ Baloncesto"
+              channelNumber: 71
+              matchers:
+                - <<: *match
+                  values: ["M+ Baloncesto", "M+ Baloncesto 1"]
+              transformers:
+                - type: setMetadata
+                  name: "M+ Baloncesto"
+                  tvgId: "M+ Baloncesto"
+
+            - name: "M+ Baloncesto 2"
+              channelNumber: 72
+              streamPriorities:
+                "88113ee23295": -1000  # baloncesto 1 cuando hay imagen estatica en 2
+              matchers:
+                - <<: *match
+                  values: ["M+ Baloncesto 2"]
+              transformers:
+                - type: setMetadata
+                  name: "M+ Baloncesto 2"
+                  tvgId: "M+ Baloncesto 2"
+
+            - name: "M+ Baloncesto 3"
+              channelNumber: 73
+              matchers:
+                - <<: *match
+                  values: ["M+ Baloncesto 3"]
+              transformers:
+                - type: setMetadata
+                  name: "M+ Baloncesto 3"
+                  tvgId: "M+ Baloncesto 3"
+
+            - name: "M+ Baloncesto 4"
+              channelNumber: 74
+              matchers:
+                - <<: *match
+                  values: ["M+ Baloncesto 4"]
+              transformers:
+                - type: setMetadata
+                  name: "M+ Baloncesto 4"
+                  tvgId: "M+ Baloncesto 4"
+
+            - name: "M+ Baloncesto 5"
+              channelNumber: 75
+              matchers:
+                - <<: *match
+                  values: ["M+ Baloncesto 5"]
+              transformers:
+                - type: setMetadata
+                  name: "M+ Baloncesto 5"
+                  tvgId: "M+ Baloncesto 5"
+
+        # ── Deportes ───────────────────────────────────────────────────
+        deportes:
+          name: "Deportes"
+          members:
+
+            - name: "Canal Motor"
+              channelNumber: 76
+              matchers:
+                - <<: *match
+                  values: ["Canal Motor"]
+              transformers:
+                - type: setMetadata
+                  name: "Canal Motor"
+
+            - name: "GOL Play"
+              tags: [tdt]
+              channelNumber: 77
+              matchers:
+                - <<: *match
+                  values: ["GOL Play"]
+              transformers:
+                - type: setMetadata
+                  name: "GOL Play"
+                  tvgId: "GOL"
+
+            - name: "RFEF TV"
+              channelNumber: 78
+              matchers:
+                - <<: *match
+                  values: ["RFEF TV", "Primera Federación", "Canal 1 <1RFEF>", "Canal 2 <1RFEF>", "1° Federación", "1° Federación (LaLiga+)", "1° Federación (MOVISTAR+)"]
+              transformers:
+                - type: setMetadata
+                  name: "RFEF TV"
+                  tvgId: "Primera Federación"
+
+            - name: "Real Madrid TV"
+              channelNumber: 79
+              matchers:
+                - <<: *match
+                  values: ["Real Madrid TV", "R. Madrid TV"]
+              transformers:
+                - type: setMetadata
+                  name: "Real Madrid TV"
+                  tvgId: "Real Madrid TV"
+
+            - name: "Premier Sports 1"
+              channelNumber: 80
+              matchers:
+                - <<: *match
+                  values: ["Premier Sports 1"]
+              transformers:
+                - type: setMetadata
+                  name: "Premier Sports 1"
+                  tvgId: "UK | Premier Sports 1"
+
+            - name: "Premier Sports 2"
+              channelNumber: 81
+              matchers:
+                - <<: *match
+                  values: ["Premier Sports 2"]
+              transformers:
+                - type: setMetadata
+                  name: "Premier Sports 2"
+                  tvgId: "UK | Premier Sports 2"
+
+            - name: "Teledeporte"
+              tags: [tdt]
+              channelNumber: 82
+              matchers:
+                - <<: *match
+                  values: ["Teledeporte", "Teledeportes"]
+              transformers:
+                - type: setMetadata
+                  name: "Teledeporte"
+                  tvgId: "Teledeporte"
+
+            - name: "Eurosport 1"
+              channelNumber: 83
+              matchers:
+                - <<: *match
+                  values: ["Eurosport 1"]
+              transformers:
+                - type: setMetadata
+                  name: "Eurosport 1"
+                  tvgId: "Eurosport 1 HD"
+
+            - name: "Eurosport 2"
+              channelNumber: 84
+              matchers:
+                - <<: *match
+                  values: ["Eurosport 2"]
+              transformers:
+                - type: setMetadata
+                  name: "Eurosport 2"
+                  tvgId: "Eurosport 2"
+
+            # "EUROSPORT UHD 4K" cleans to "Eurosport"
+            - name: "Eurosport 4K"
+              channelNumber: 85
+              matchers:
+                - <<: *match
+                  values: ["Eurosport"]
+              transformers:
+                - type: setMetadata
+                  name: "Eurosport 4K"
+                  tvgId: "Eurosport 4K"
+
+            - name: "DBike"
+              channelNumber: 86
+              matchers:
+                - <<: *match
+                  values: ["DBike"]
+              transformers:
+                - type: setMetadata
+                  name: "DBike"
+                  tvgId: "DBike"
+
+            - name: "Tennis Channel"
+              channelNumber: 87
+              matchers:
+                - <<: *match
+                  values: ["Tennis Channel", "Canal de Tenis"]
+              transformers:
+                - type: setMetadata
+                  name: "Tennis Channel"
+                  tvgId: "Tennis Channel"
+
+            - name: "Canal+ Sport"
+              channelNumber: 88
+              matchers:
+                - <<: *match
+                  values: ["Canal+ Sport"]
+              transformers:
+                - type: setMetadata
+                  name: "Canal+ Sport"
+
+            - name: "Canal+ Sport 2"
+              channelNumber: 89
+              matchers:
+                - <<: *match
+                  values: ["Canal+ Sport 2"]
+              transformers:
+                - type: setMetadata
+                  name: "Canal+ Sport 2"
+
+            - name: "Canal+ Sport 3"
+              channelNumber: 90
+              matchers:
+                - <<: *match
+                  values: ["Canal+ Sport 3", "Canal+ Sport 3 PL"]
+              transformers:
+                - type: setMetadata
+                  name: "Canal+ Sport 3"
+
+            - name: "FOX Sports 1 (US)"
+              channelNumber: 91
+              matchers:
+                - <<: *match
+                  values: ["FOX Sports 1 (US)", "FOX Sports 1"]
+              transformers:
+                - type: setMetadata
+                  name: "FOX Sports 1 (US)"
+
+            - name: "FOX Sports 2 (US)"
+              channelNumber: 92
+              matchers:
+                - <<: *match
+                  values: ["FOX Sports 2 (US)", "FOX Sports 2"]
+              transformers:
+                - type: setMetadata
+                  name: "FOX Sports 2 (US)"
+
+            - name: "FOX Premium UFC"
+              channelNumber: 93
+              matchers:
+                - <<: *match
+                  values: ["FOX Premium UFC"]
+              transformers:
+                - type: setMetadata
+                  name: "FOX Premium UFC"
+
+            - name: "UFC Fight Pass"
+              channelNumber: 94
+              matchers:
+                - <<: *match
+                  values: ["UFC Fight Pass"]
+              transformers:
+                - type: setMetadata
+                  name: "UFC Fight Pass"
+
+            - name: "Paramount+ UFC"
+              channelNumber: 95
+              matchers:
+                - <<: *match
+                  values: ["Paramount+ UFC"]
+              transformers:
+                - type: setMetadata
+                  name: "Paramount+ UFC"
+
+        # ── Movistar Plus+ ─────────────────────────────────────────────
+        movistar:
+          name: "Movistar Plus+"
+          members:
+
+            - name: "Movistar Plus+"
+              channelNumber: 96
+              matchers:
+                - <<: *match
+                  values: ["M+ PLUS", "Movistar+", "M+ Plus+", "M+", "M+ PLUS+"]
+              transformers:
+                - type: setMetadata
+                  name: "Movistar Plus+"
+                  tvgId: "Movistar Plus HD"
+
+            - name: "M+ Estrenos"
+              channelNumber: 97
+              matchers:
+                - <<: *match
+                  values: ["M+ Estrenos"]
+              transformers:
+                - type: setMetadata
+                  name: "M+ Estrenos"
+                  tvgId: "M+ Estrenos HD"
+
+            - name: "M+ Hits"
+              channelNumber: 98
+              matchers:
+                - <<: *match
+                  values: ["M+ Hits"]
+              transformers:
+                - type: setMetadata
+                  name: "M+ Hits"
+                  tvgId: "M+ Hits HD"
+
+            - name: "M+ Originales"
+              channelNumber: 99
+              matchers:
+                - <<: *match
+                  values: ["M+ Originales"]
+              transformers:
+                - type: setMetadata
+                  name: "M+ Originales"
+                  tvgId: "M+ Originales HD"
+
+            - name: "M+ Series"
+              tags: [sin_tvg_id]
+              channelNumber: 100
+              matchers:
+                - <<: *match
+                  values: ["M+ Series"]
+              transformers:
+                - type: setMetadata
+                  name: "M+ Series"
+
+            - name: "M+ Comedia"
+              channelNumber: 101
+              matchers:
+                - <<: *match
+                  values: ["M+ Comedia"]
+              transformers:
+                - type: setMetadata
+                  name: "M+ Comedia"
+                  tvgId: "M+ Comedia HD"
+
+            - name: "M+ Acción"
+              channelNumber: 102
+              matchers:
+                - <<: *match
+                  values: ["M+ ACCION", "M+ Acción", "Accion"]
+              transformers:
+                - type: setMetadata
+                  name: "M+ Acción"
+                  tvgId: "M+ Acción HD"
+
+            - name: "M+ Cine Español"
+              channelNumber: 103
+              matchers:
+                - <<: *match
+                  values: ["M+ Cine Español", "M+ CINE ESPAnOL", "M+ CineEspañol", "M+ CINE ESPA?OL", "M+ Ñ"]
+              transformers:
+                - type: setMetadata
+                  name: "M+ Cine Español"
+                  tvgId: "M+ Cine Español"
+
+            - name: "M+ Documentales"
+              channelNumber: 104
+              matchers:
+                - <<: *match
+                  values: ["M+ Documentales"]
+              transformers:
+                - type: setMetadata
+                  name: "M+ Documentales"
+                  tvgId: "M+ Documentales HD"
+
+            - name: "M+ Drama"
+              channelNumber: 105
+              matchers:
+                - <<: *match
+                  values: ["M+ Drama"]
+              transformers:
+                - type: setMetadata
+                  name: "M+ Drama"
+                  tvgId: "M+ Drama HD"
+
+            - name: "M+ Indie"
+              channelNumber: 106
+              matchers:
+                - <<: *match
+                  values: ["M+ Indie"]
+              transformers:
+                - type: setMetadata
+                  name: "M+ Indie"
+                  tvgId: "M+ Indie HD"
+
+            - name: "M+ Romance"
+              channelNumber: 107
+              matchers:
+                - <<: *match
+                  values: ["M+ Romance"]
+              transformers:
+                - type: setMetadata
+                  name: "M+ Romance"
+                  tvgId: "M+ Romance"
+
+            - name: "M+ Terror"
+              channelNumber: 108
+              matchers:
+                - <<: *match
+                  values: ["M+ Terror"]
+              transformers:
+                - type: setMetadata
+                  name: "M+ Terror"
+                  tvgId: "M+ Terror"
+
+            - name: "M+ Wéstern"
+              channelNumber: 109
+              matchers:
+                - <<: *match
+                  values: ["M+ Wéstern"]
+              transformers:
+                - type: setMetadata
+                  name: "M+ Wéstern"
+
+            - name: "M+ Clásicos"
+              channelNumber: 110
+              matchers:
+                - <<: *match
+                  values: ["M+ Clásicos", "M+ Clasicos"]
+              transformers:
+                - type: setMetadata
+                  name: "M+ Clásicos"
+                  tvgId: "M+ Clásicos HD"
+
+            - name: "M+ PopUp"
+              channelNumber: 111
+              matchers:
+                - <<: *match
+                  values: ["M+ PopUp", "M+ PopUp 1"]
+              transformers:
+                - type: setMetadata
+                  name: "M+ PopUp"
+                  tvgId: "M+ PopUp"
+
+            - name: "M+ PopUp 2"
+              channelNumber: 112
+              matchers:
+                - <<: *match
+                  values: ["M+ PopUp 2"]
+              transformers:
+                - type: setMetadata
+                  name: "M+ PopUp 2"
+                  tvgId: "M+ PopUp 2"
+
+            - name: "DARK"
+              channelNumber: 113
+              matchers:
+                - <<: *match
+                  values: ["DARK"]
+              transformers:
+                - type: setMetadata
+                  name: "DARK"
+                  tvgId: "DARK"
+
+            - name: "Dark Rojo"
+              channelNumber: 114
+              matchers:
+                - <<: *match
+                  values: ["Dark Rojo", "Dark Red"]
+              transformers:
+                - type: setMetadata
+                  name: "Dark Rojo"
+                  tvgId: "Dark Rojo"
+
+        # ── Cine ───────────────────────────────────────────────────────
+        cine:
+          name: "Cine"
+          members:
+
+            - name: "Canal+ Action"
+              channelNumber: 115
+              matchers:
+                - <<: *match
+                  values: ["Canal+ Action"]
+              transformers:
+                - type: setMetadata
+                  name: "Canal+ Action"
+
+            - name: "Film+"
+              channelNumber: 116
+              matchers:
+                - <<: *match
+                  values: ["Film+"]
+              transformers:
+                - type: setMetadata
+                  name: "Film+"
+
+            - name: "AXN Movies"
+              channelNumber: 117
+              matchers:
+                - <<: *match
+                  values: ["AXN Movies"]
+              transformers:
+                - type: setMetadata
+                  name: "AXN Movies"
+                  tvgId: "AXN Movies HD"
+
+            - name: "TCM"
+              channelNumber: 118
+              matchers:
+                - <<: *match
+                  values: ["TCM"]
+              transformers:
+                - type: setMetadata
+                  name: "TCM"
+                  tvgId: "TCM HD"
+
+            - name: "Canal Hollywood"
+              channelNumber: 119
+              matchers:
+                - <<: *match
+                  values: ["Hollywood", "Canal Hollywood"]
+              transformers:
+                - type: setMetadata
+                  name: "Canal Hollywood"
+                  tvgId: "Canal Hollywood HD"
+
+            - name: "Somos"
+              channelNumber: 120
+              matchers:
+                - <<: *match
+                  values: ["Somos"]
+              transformers:
+                - type: setMetadata
+                  name: "Somos"
+                  tvgId: "Somos"
+
+            - name: "Atrescine"
+              channelNumber: 121
+              matchers:
+                - <<: *match
+                  values: ["Atrescine"]
+              transformers:
+                - type: setMetadata
+                  name: "Atrescine"
+                  tvgId: "Atrescine"
+
+            - name: "AMC Western"
+              channelNumber: 122
+              matchers:
+                - <<: *match
+                  values: ["AMC Western"]
+              transformers:
+                - type: setMetadata
+                  name: "AMC Western"
+                  tvgId: "AMC Western"
+
+            - name: "Sundance TV"
+              channelNumber: 123
+              matchers:
+                - <<: *match
+                  values: ["Sundance", "Sundance TV"]
+              transformers:
+                - type: setMetadata
+                  name: "Sundance TV"
+                  tvgId: "Sundance TV"
+
+            - name: "BOM Cine"
+              tags: [tdt]
+              channelNumber: 124
+              matchers:
+                - <<: *match
+                  values: ["BOM Cine"]
+              transformers:
+                - type: setMetadata
+                  name: "BOM Cine"
+                  tvgId: "BOM Cine"
+
+            - name: "XTRM"
+              channelNumber: 125
+              matchers:
+                - <<: *match
+                  values: ["XTRM"]
+              transformers:
+                - type: setMetadata
+                  name: "XTRM"
+                  tvgId: "XTRM"
+
+            - name: "SkyShowtime"
+              channelNumber: 126
+              matchers:
+                - <<: *match
+                  values: ["Sky Showtime 1", "Sky Showtime", "SkyShowtime"]
+              transformers:
+                - type: setMetadata
+                  name: "SkyShowtime"
+                  tvgId: "SkyShowtime"
+
+            - name: "DreamWorks"
+              channelNumber: 127
+              matchers:
+                - <<: *match
+                  values: ["DreamWorks", "DreamWorks Kids"]
+              transformers:
+                - type: setMetadata
+                  name: "DreamWorks"
+                  tvgId: "Dreamworks HD"
+
+        # ── Otros ──────────────────────────────────────────────────────
+        otros:
+          name: "Otros"
+          members:
+
+            - name: "Comedy Central"
+              channelNumber: 128
+              matchers:
+                - <<: *match
+                  values: ["Comedy Central"]
+              transformers:
+                - type: setMetadata
+                  name: "Comedy Central"
+                  tvgId: "Comedy Central HD"
+
+            - name: "AMC"
+              channelNumber: 129
+              matchers:
+                - <<: *match
+                  values: ["AMC"]
+              transformers:
+                - type: setMetadata
+                  name: "AMC"
+                  tvgId: "AMC HD"
+
+            - name: "AMC Break"
+              channelNumber: 130
+              matchers:
+                - <<: *match
+                  values: ["AMC Break"]
+              transformers:
+                - type: setMetadata
+                  name: "AMC Break"
+                  tvgId: "AMC Break"
+
+            - name: "AMC Crime"
+              channelNumber: 131
+              matchers:
+                - <<: *match
+                  values: ["AMC Crime"]
+              transformers:
+                - type: setMetadata
+                  name: "AMC Crime"
+                  tvgId: "AMC Crime"
+
+            - name: "AMC Living"
+              channelNumber: 132
+              matchers:
+                - <<: *match
+                  values: ["AMC Living"]
+              transformers:
+                - type: setMetadata
+                  name: "AMC Living"
+                  tvgId: "AMC Living"
+
+            - name: "AXN"
+              channelNumber: 133
+              matchers:
+                - <<: *match
+                  values: ["AXN"]
+              transformers:
+                - type: setMetadata
+                  name: "AXN"
+                  tvgId: "AXN HD"
+
+            - name: "Calle 13"
+              channelNumber: 134
+              matchers:
+                - <<: *match
+                  values: ["Calle 13"]
+              transformers:
+                - type: setMetadata
+                  name: "Calle 13"
+                  tvgId: "Calle 13 HD"
+
+            - name: "Cosmo"
+              channelNumber: 135
+              matchers:
+                - <<: *match
+                  values: ["Cosmo", "Cosmos"]
+              transformers:
+                - type: setMetadata
+                  name: "Cosmo"
+                  tvgId: "Cosmo HD"
+
+            - name: "SciFi"
+              channelNumber: 136
+              matchers:
+                - <<: *match
+                  values: ["SciFi", "Sci Fi", "Sci-Fi", "SYFY"]
+              transformers:
+                - type: setMetadata
+                  name: "SciFi"
+                  tvgId: "SciFi HD"
+
+            - name: "Warner TV"
+              channelNumber: 137
+              matchers:
+                - <<: *match
+                  values: ["Warner TV"]
+              transformers:
+                - type: setMetadata
+                  name: "Warner TV"
+                  tvgId: "Warner TV HD"
+
+            - name: "STAR Channel"
+              channelNumber: 138
+              matchers:
+                - <<: *match
+                  values: ["STAR Channel", "STAR Channel (FOX)"]
+              transformers:
+                - type: setMetadata
+                  name: "STAR Channel"
+                  tvgId: "STAR Channel HD"
+
+            # Documentaries
+            - name: "Discovery Channel"
+              channelNumber: 139
+              matchers:
+                - <<: *match
+                  values: ["Discovery Channel", "Discovery"]
+              transformers:
+                - type: setMetadata
+                  name: "Discovery Channel"
+                  tvgId: "Discovery"
+
+            - name: "DMAX"
+              tags: [tdt]
+              channelNumber: 140
+              matchers:
+                - <<: *match
+                  values: ["DMAX"]
+              transformers:
+                - type: setMetadata
+                  name: "DMAX"
+                  tvgId: "DMAX"
+
+            - name: "Historia"
+              channelNumber: 141
+              matchers:
+                - <<: *match
+                  values: ["Historia"]
+              transformers:
+                - type: setMetadata
+                  name: "Historia"
+                  tvgId: "Historia"
+
+            - name: "Odisea"
+              channelNumber: 142
+              matchers:
+                - <<: *match
+                  values: ["Odisea"]
+              transformers:
+                - type: setMetadata
+                  name: "Odisea"
+                  tvgId: "Odisea"
+
+            - name: "National Geographic"
+              channelNumber: 143
+              matchers:
+                - <<: *match
+                  values: ["National Geographic", "Nat Geo", "Nat Geograph"]
+              transformers:
+                - type: setMetadata
+                  name: "National Geographic"
+                  tvgId: "National Geographic HD"
+
+            - name: "Nat Geo Wild"
+              channelNumber: 144
+              matchers:
+                - <<: *match
+                  values: ["Nat Geo Wild"]
+              transformers:
+                - type: setMetadata
+                  name: "Nat Geo Wild"
+                  tvgId: "Nat Geo Wild HD"
+
+            - name: "Canal Cocina"
+              channelNumber: 145
+              matchers:
+                - <<: *match
+                  values: ["Canal Cocina"]
+              transformers:
+                - type: setMetadata
+                  name: "Canal Cocina"
+                  tvgId: "Canal Cocina"
+
+            # TDT themed channels
+            - name: "Atreseries"
+              tags: [tdt]
+              channelNumber: 146
+              matchers:
+                - <<: *match
+                  values: ["A3Series", "Atreseries", "A3 Series", "A Tres Series"]
+              transformers:
+                - type: setMetadata
+                  name: "Atreseries"
+                  tvgId: "Atreseries"
+
+            - name: "Neox"
+              tags: [tdt]
+              channelNumber: 147
+              matchers:
+                - <<: *match
+                  values: ["Neox"]
+              transformers:
+                - type: setMetadata
+                  name: "Neox"
+                  tvgId: "Neox"
+
+            - name: "Nova"
+              tags: [tdt]
+              channelNumber: 148
+              matchers:
+                - <<: *match
+                  values: ["Nova"]
+              transformers:
+                - type: setMetadata
+                  name: "Nova"
+                  tvgId: "Nova"
+
+            - name: "Mega"
+              tags: [tdt]
+              channelNumber: 149
+              matchers:
+                - <<: *match
+                  values: ["Mega"]
+              transformers:
+                - type: setMetadata
+                  name: "Mega"
+                  tvgId: "Mega"
+
+            - name: "FDF"
+              tags: [tdt]
+              channelNumber: 150
+              matchers:
+                - <<: *match
+                  values: ["FDF"]
+              transformers:
+                - type: setMetadata
+                  name: "FDF"
+                  tvgId: "Factoría de Ficción"
+
+            - name: "Divinity"
+              tags: [tdt]
+              channelNumber: 151
+              matchers:
+                - <<: *match
+                  values: ["Divinity"]
+              transformers:
+                - type: setMetadata
+                  name: "Divinity"
+                  tvgId: "Divinity"
+
+            - name: "Energy"
+              tags: [tdt]
+              channelNumber: 152
+              matchers:
+                - <<: *match
+                  values: ["Energy"]
+              transformers:
+                - type: setMetadata
+                  name: "Energy"
+                  tvgId: "Energy"
+
+            - name: "Ten"
+              tags: [tdt]
+              channelNumber: 153
+              matchers:
+                - <<: *match
+                  values: ["Ten"]
+              transformers:
+                - type: setMetadata
+                  name: "Ten"
+                  tvgId: "Ten"
+
+            - name: "Trece"
+              tags: [tdt]
+              channelNumber: 154
+              matchers:
+                - <<: *match
+                  values: ["Trece", "Trece TV"]
+              transformers:
+                - type: setMetadata
+                  name: "Trece"
+                  tvgId: "TRECE"
+
+            - name: "Be Mad"
+              tags: [tdt]
+              channelNumber: 155
+              matchers:
+                - <<: *match
+                  values: ["BeMad", "Be Mad", "BeMad TV", "Be Mad TV", "BedMad"]
+              transformers:
+                - type: setMetadata
+                  name: "Be Mad"
+                  tvgId: "Be Mad"
+
+            - name: "DKISS"
+              tags: [tdt]
+              channelNumber: 156
+              matchers:
+                - <<: *match
+                  values: ["DKISS"]
+              transformers:
+                - type: setMetadata
+                  name: "DKISS"
+                  tvgId: "DKISS"
+
+            - name: "Clan"
+              tags: [tdt]
+              channelNumber: 157
+              matchers:
+                - <<: *match
+                  values: ["Clan"]
+              transformers:
+                - type: setMetadata
+                  name: "Clan"
+                  tvgId: "Clan"
+
+            - name: "Boing"
+              tags: [tdt]
+              channelNumber: 158
+              matchers:
+                - <<: *match
+                  values: ["Boing"]
+              transformers:
+                - type: setMetadata
+                  name: "Boing"
+                  tvgId: "Boing"
+
+            - name: "Disney Channel"
+              tags: [tdt]
+              channelNumber: 159
+              matchers:
+                - <<: *match
+                  values: ["Disney Channel"]
+              transformers:
+                - type: setMetadata
+                  name: "Disney Channel"
+                  tvgId: "Disney Channel"
+
+        # ── Generalistas ───────────────────────────────────────────────
+        generalistas:
+          name: "Generalistas"
+          tags: [tdt]
+          members:
+
+            - name: "La 1"
+              channelNumber: 160
+              matchers:
+                - <<: *match
+                  values: ["La 1", "-1,"]
+              transformers:
+                - type: setMetadata
+                  name: "La 1"
+                  tvgId: "La 1 HD"
+
+            - name: "La 2"
+              channelNumber: 161
+              matchers:
+                - <<: *match
+                  values: ["La 2"]
+              transformers:
+                - type: setMetadata
+                  name: "La 2"
+                  tvgId: "La 2"
+
+            - name: "Antena 3"
+              channelNumber: 162
+              matchers:
+                - <<: *match
+                  values: ["Antena 3"]
+              transformers:
+                - type: setMetadata
+                  name: "Antena 3"
+                  tvgId: "Antena 3 HD"
+
+            - name: "Cuatro"
+              channelNumber: 163
+              matchers:
+                - <<: *match
+                  values: ["Cuatro"]
+              transformers:
+                - type: setMetadata
+                  name: "Cuatro"
+                  tvgId: "Cuatro HD"
+
+            - name: "Telecinco"
+              channelNumber: 164
+              matchers:
+                - <<: *match
+                  values: ["Telecinco", "Tele Cinco"]
+              transformers:
+                - type: setMetadata
+                  name: "Telecinco"
+                  tvgId: "Telecinco HD"
+
+            - name: "La Sexta"
+              channelNumber: 165
+              matchers:
+                - <<: *match
+                  values: ["La Sexta"]
+              transformers:
+                - type: setMetadata
+                  name: "La Sexta"
+                  tvgId: "La Sexta HD"
+
+            - name: "24 Horas"
+              channelNumber: 166
+              matchers:
+                - <<: *match
+                  values: ["24H", "24 Horas"]
+              transformers:
+                - type: setMetadata
+                  name: "24 Horas"
+                  tvgId: "24 Horas"
+
+            # "STAR TVE" cleans to "STAR" (" TVE" is dropped as a provider tag)
+            - name: "Star TVE"
+              channelNumber: 167
+              matchers:
+                - <<: *match
+                  values: ["Star TVE", "Star"]
+              transformers:
+                - type: setMetadata
+                  name: "Star TVE"
+                  tvgId: "Star TVE HD"
