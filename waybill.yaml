@@ -21,9 +21,12 @@
 #     "- <<: *match" (the shared template) plus its own "values".
 #   * Stream order is by points: each stream adds up the points of its M3U
 #     account (priorities.m3u, on the profile below; a group or channel can
-#     add its own, also negative) and of its own feed (streamPriorities on the
-#     channel). Most points go first; picture quality only breaks ties.
-#     Scale: accounts 10..230 in steps of 10; -1000 sends a bad feed to the end.
+#     add its own, also negative), of its own feed (streamPriorities on the
+#     channel) and of the quality tag in its name (priorities.names, on the
+#     profile below). Most points go first; measured picture quality only
+#     breaks ties.
+#     Scale: accounts 10..230 in steps of 10; -1000 sends a bad feed to the end;
+#     name tags -2..+2, so they only reorder feeds of the same account.
 #     Feed keys are the start of AceStream ids (the part after "id=" in the
 #     stream URL; any part of the URL works, 12 characters are plenty), in
 #     quotes, so they pick one feed even when several share a name. Names in
@@ -76,6 +79,8 @@ spec:
       # Points per M3U account; points from the profile, group and channel add up
       # and the stream with the most goes first. Picture quality (measured by
       # Dispatcharr, not the name) only breaks ties. Needs Waybill 1.19.0.
+      # priorities.names adds points by the quality tag written in the stream's
+      # name (see below). Needs Waybill 1.20.0.
       orderStreamsBy: [priority, quality]
       priorities:
         m3u:
@@ -102,6 +107,27 @@ spec:
           "iptv-mtr3-2": 30
           "ipfs-new-era": 20
           "iptv-ordonez": 10
+        # Points by quality tag in the stream's original name (before the
+        # "clean" steps remove it). A tag counts only as a whole word, ignoring
+        # case and decorated letters (🄵🄷🄳 = FHD): HD does not count inside
+        # FHD or UHD. Only the first tag listed here that is in the name counts.
+        # No tag: 0. HDR and HEVC say nothing about resolution: left out.
+        names:
+          FHD: 2
+          FHDP: 2
+          "1080p": 2
+          "1080i": 2
+          "1080": 2
+          UHD: -1
+          4K: -1
+          "2160p": -1
+          HD: 1
+          "720p": 1
+          "720": 1
+          SD: -2
+          SDP: -2
+          "576p": -2
+          "480p": -2
       groups:
 
         # ── DAZN ───────────────────────────────────────────────────────

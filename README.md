@@ -1,6 +1,6 @@
 # my-waybill-manifest
 
-My [Waybill](https://github.com/donmerendolo/waybill) manifest for Dispatcharr (Waybill 1.19.0 or later).
+My [Waybill](https://github.com/donmerendolo/waybill) manifest for Dispatcharr (Waybill 1.20.0 or later).
 
 In Waybill's plugin settings, set **Manifest URL** to:
 
