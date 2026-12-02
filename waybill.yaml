@@ -130,7 +130,7 @@ spec:
                 # channel reuses it with "<<: *match" and only sets its values.
                 - &match
                   type: exactMatch
-                  values: ["DAZN F1"]
+                  values: ["DAZN F1", "DAZN F1 Res"]
                   # Only affects matching; the visible name comes from setMetadata.
                   # Stream names are rewritten by these steps before comparing,
                   # so "values" use the rewritten form (e.g. "M+ ..." not "MOVISTAR ...").
@@ -1806,7 +1806,7 @@ spec:
               channelNumber: 137
               matchers:
                 - <<: *match
-                  values: ["Warner TV", "Warner"]
+                  values: ["Warner TV"]
               transformers:
                 - type: setMetadata
                   name: "Warner TV"
