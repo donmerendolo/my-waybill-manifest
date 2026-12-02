@@ -158,6 +158,19 @@ spec:
                       action: replace
                       pattern: '(?i)\s*-*\s*[(\[|]\s*en\s+pruebas\s*[)\]|]'
                       replacement: ""
+                    # remove other prefixes: "ES MV| ", "ES- ", "ES_", and a leading "|"
+                    # left by "ES|| "
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: '^\s*(?:ES\s+MV\s*\||ES\s*-\s|ES_|\|)\s*'
+                      replacement: ""
+                    # remove platform/option tags and "®": "(VDF)", "(ZAP)", "(OP B)", "DAZN F1®"
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: '(?i)\s*\((?:VDF|ZAP|OP\s*[A-Z0-9])\)|®'
+                      replacement: ""
                     # remove a source prefix: "CINE | ", "ᴏʀᴀɴɢᴇ | ", "M+ | "
                     - type: regex
                       field: name
@@ -331,7 +344,7 @@ spec:
                     - type: regex
                       field: name
                       action: replace
-                      pattern: "(?i)\\bLA\\s?LIGA(\\s+TV)?\\b"
+                      pattern: "(?i)\\bLA\\s?LIGA(\\s*TV)?\\b"
                       replacement: "LaLiga"
                     # synonym: disguised names "DZN L.L!G 2", "DZN L@L!G@" -> "DAZN LaLiga 2", "DAZN LaLiga"
                     - type: regex
@@ -343,7 +356,7 @@ spec:
                     - type: regex
                       field: name
                       action: replace
-                      pattern: "(?i)(?<!\\w)L[.@]?L[!i1]G[@a]?(?!\\w)"
+                      pattern: "(?i)(?<!\\w)(?:L[.@∆]?\\s?L[!i1]G|L!G)[@a∆]?(?!\\w)"
                       replacement: "LaLiga"
                     # synonym: M+ LIGA 2 -> M+ LaLiga 2
                     - type: regex
@@ -592,7 +605,7 @@ spec:
               channelNumber: 20
               matchers:
                 - <<: *match
-                  values: ["DAZN Baloncesto 2"]
+                  values: ["DAZN Baloncesto 2", "Orange DAZ Baloncesto 2"]
               transformers:
                 - type: setMetadata
                   name: "DAZN Baloncesto 2"
@@ -602,7 +615,7 @@ spec:
               channelNumber: 21
               matchers:
                 - <<: *match
-                  values: ["DAZN Baloncesto 3"]
+                  values: ["DAZN Baloncesto 3", "Orange DAZ Baloncesto 3"]
               transformers:
                 - type: setMetadata
                   name: "DAZN Baloncesto 3"
@@ -621,7 +634,7 @@ spec:
                 "6e031aed136b": -1000  # imagen estatica de iptv
               matchers:
                 - <<: *match
-                  values: ["M+ LaLiga", "M+ LaLiga 1", "M+ PLUS LaLiga"]
+                  values: ["M+ LaLiga", "M+ LaLiga 1", "M+ PLUS LaLiga", "LaLiga x ʍ+", "LaLiga TV x ʍ+"]
               transformers:
                 - type: setMetadata
                   name: "M+ LaLiga"
@@ -723,7 +736,7 @@ spec:
               channelNumber: 32
               matchers:
                 - <<: *match
-                  values: ["M+ LaLiga Bar TV", "M+ LaLiga Bar", "LaLiga Bar", "LaLiga TV Bar"]
+                  values: ["M+ LaLiga Bar TV", "M+ LaLiga Bar", "LaLiga Bar", "LaLiga TV Bar", "LIGATV BAR", "L.BAR"]
               transformers:
                 - type: setMetadata
                   name: "M+ LaLiga TV Bar"
@@ -855,7 +868,7 @@ spec:
               channelNumber: 45
               matchers:
                 - <<: *match
-                  values: ["M+ Liga de Campeones", "M+ Liga de Campeones 1"]
+                  values: ["M+ Liga de Campeones", "M+ Liga de Campeones 1", "M+ LIGADECAMPEONES", "L. CAMP"]
               transformers:
                 - type: setMetadata
                   name: "M+ Liga de Campeones"
@@ -865,7 +878,7 @@ spec:
               channelNumber: 46
               matchers:
                 - <<: *match
-                  values: ["M+ Liga de Campeones 2"]
+                  values: ["M+ Liga de Campeones 2", "L. CAMP 2"]
               transformers:
                 - type: setMetadata
                   name: "M+ Liga de Campeones 2"
@@ -875,7 +888,7 @@ spec:
               channelNumber: 47
               matchers:
                 - <<: *match
-                  values: ["M+ Liga de Campeones 3"]
+                  values: ["M+ Liga de Campeones 3", "L. CAMP 3"]
               transformers:
                 - type: setMetadata
                   name: "M+ Liga de Campeones 3"
@@ -1186,7 +1199,7 @@ spec:
               channelNumber: 77
               matchers:
                 - <<: *match
-                  values: ["GOL Play"]
+                  values: ["GOL Play", "GOL"]
               transformers:
                 - type: setMetadata
                   name: "GOL Play"
@@ -1196,7 +1209,7 @@ spec:
               channelNumber: 78
               matchers:
                 - <<: *match
-                  values: ["RFEF TV", "Primera Federación", "Canal 1 <1RFEF>", "Canal 2 <1RFEF>", "1° Federación", "1° Federación (LaLiga+)", "1° Federación (MOVISTAR+)"]
+                  values: ["RFEF TV", "Primera Federación", "PRIMIRA Federación", "Canal 1 <1RFEF>", "Canal 2 <1RFEF>", "1° Federación", "1° Federación (LaLiga+)", "1° Federación (MOVISTAR+)"]
               transformers:
                 - type: setMetadata
                   name: "RFEF TV"
@@ -1206,7 +1219,7 @@ spec:
               channelNumber: 79
               matchers:
                 - <<: *match
-                  values: ["Real Madrid TV", "R. Madrid TV"]
+                  values: ["Real Madrid TV", "R. Madrid TV", "Real Madrid"]
               transformers:
                 - type: setMetadata
                   name: "Real Madrid TV"
@@ -1375,7 +1388,7 @@ spec:
               channelNumber: 96
               matchers:
                 - <<: *match
-                  values: ["M+ PLUS", "Movistar+", "M+ Plus+", "M+", "M+ PLUS+"]
+                  values: ["M+ PLUS", "Movistar+", "M+ Plus+", "M+", "M+ PLUS+", "M+ PLUS +"]
               transformers:
                 - type: setMetadata
                   name: "Movistar Plus+"
@@ -1793,7 +1806,7 @@ spec:
               channelNumber: 137
               matchers:
                 - <<: *match
-                  values: ["Warner TV"]
+                  values: ["Warner TV", "Warner"]
               transformers:
                 - type: setMetadata
                   name: "Warner TV"
@@ -1855,7 +1868,7 @@ spec:
               channelNumber: 143
               matchers:
                 - <<: *match
-                  values: ["National Geographic", "Nat Geo", "Nat Geograph"]
+                  values: ["National Geographic", "Nat Geo", "Nat Geograph", "Nat Geographic"]
               transformers:
                 - type: setMetadata
                   name: "National Geographic"
@@ -1975,7 +1988,7 @@ spec:
               channelNumber: 154
               matchers:
                 - <<: *match
-                  values: ["Trece", "Trece TV"]
+                  values: ["Trece", "Trece TV", "TreceTV"]
               transformers:
                 - type: setMetadata
                   name: "Trece"
@@ -2046,7 +2059,7 @@ spec:
               channelNumber: 160
               matchers:
                 - <<: *match
-                  values: ["La 1", "-1,"]
+                  values: ["La 1", "-1,", "La1"]
               transformers:
                 - type: setMetadata
                   name: "La 1"
@@ -2096,7 +2109,7 @@ spec:
               channelNumber: 165
               matchers:
                 - <<: *match
-                  values: ["La Sexta"]
+                  values: ["La Sexta", "LaSexta"]
               transformers:
                 - type: setMetadata
                   name: "La Sexta"
@@ -2106,7 +2119,7 @@ spec:
               channelNumber: 166
               matchers:
                 - <<: *match
-                  values: ["24H", "24 Horas"]
+                  values: ["24H", "24 Horas", "Canal 24 horas"]
               transformers:
                 - type: setMetadata
                   name: "24 Horas"
