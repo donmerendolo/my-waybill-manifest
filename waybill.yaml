@@ -595,7 +595,7 @@ spec:
               channelNumber: 19
               matchers:
                 - <<: *match
-                  values: ["DAZN Baloncesto", "DAZN Baloncesto 1"]
+                  values: ["DAZN Baloncesto", "DAZN Baloncesto 1", "DAZN ACB", "LIGA ENDESA 1"]
               transformers:
                 - type: setMetadata
                   name: "DAZN Baloncesto"
@@ -605,7 +605,7 @@ spec:
               channelNumber: 20
               matchers:
                 - <<: *match
-                  values: ["DAZN Baloncesto 2", "Orange DAZ Baloncesto 2"]
+                  values: ["DAZN Baloncesto 2", "Orange DAZ Baloncesto 2", "LIGA ENDESA 2"]
               transformers:
                 - type: setMetadata
                   name: "DAZN Baloncesto 2"
@@ -615,7 +615,7 @@ spec:
               channelNumber: 21
               matchers:
                 - <<: *match
-                  values: ["DAZN Baloncesto 3", "Orange DAZ Baloncesto 3"]
+                  values: ["DAZN Baloncesto 3", "Orange DAZ Baloncesto 3", "LIGA ENDESA 3"]
               transformers:
                 - type: setMetadata
                   name: "DAZN Baloncesto 3"
