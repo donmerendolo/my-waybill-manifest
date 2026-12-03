@@ -1,6 +1,5 @@
 # Stream names for tests/check.py, one per line: real names seen in
 # Dispatcharr, every value of the manifest, and examples from its comments.
--1,
 1PREMIER LEAGUE | DAZN 3
 1PREMIER LEAGUE | ESPN
 1PREMIER LEAGUE | NBC UNIVERSO
@@ -1163,7 +1162,6 @@ Sky Showtime 1
 SkyShowtime
 Smithsonian Channel HD
 Somos
-Star
 Star TVE
 Sundance
 Sundance TV

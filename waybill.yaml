@@ -9,8 +9,8 @@
 #     streams for it (keepEmptyChannels below).
 #   * "values" lists the stream names that feed that channel, after the
 #     "clean" steps (on DAZN F1) rewrite them: decorated letters (🄼🄾🅅...)
-#     turned into plain ones and accents dropped (write values without them:
-#     "M+ Accion", "Primera Federacion"); emoji, "ES: ", quality tags, provider tags and
+#     turned into plain ones; accents put where they belong ("ACCION" ->
+#     "Acción", so write values with them); emoji, "ES: ", quality tags, provider tags and
 #     notes like (SOLO EVENTOS) or "...af8" removed; and synonyms unified:
 #     MOVISTAR/M. -> "M+" (and "M+ Cine X" -> "M+ X", except Cine Español),
 #     La Liga/LALIGA/LaLiga TV -> "LaLiga",
@@ -168,34 +168,6 @@ spec:
                     # decorated letters to plain text: 🄼🄾🅅🄸🅂🅃🄰🅁 -> MOVISTAR (before removing emoji)
                     - type: normalizeUnicode
                       field: name
-                    # drop accents (á -> a, ...), so values are written without them:
-                    # "M+ Accion" matches "M+ ACCIÓN", "Primera Federacion" matches
-                    # "PRIMERA FEDERACIÓN". Ñ is kept. Case does not matter for matching.
-                    - type: regex
-                      field: name
-                      action: replace
-                      pattern: "(?i)[áàâä]"
-                      replacement: "a"
-                    - type: regex
-                      field: name
-                      action: replace
-                      pattern: "(?i)[éèêë]"
-                      replacement: "e"
-                    - type: regex
-                      field: name
-                      action: replace
-                      pattern: "(?i)[íìîï]"
-                      replacement: "i"
-                    - type: regex
-                      field: name
-                      action: replace
-                      pattern: "(?i)[óòôö]"
-                      replacement: "o"
-                    - type: regex
-                      field: name
-                      action: replace
-                      pattern: "(?i)[úùûü]"
-                      replacement: "u"
                     # remove emoji and flags (🇪🇸, ⚽, 🔹, ...)
                     - type: regex
                       field: name
@@ -334,11 +306,12 @@ spec:
                       action: replace
                       pattern: "\\*+\\s*$"
                       replacement: ""
-                    # remove provider tags at the end: Spain, TVE, (ES)
+                    # remove provider tags at the end: "La 1 TVE", "Teledeporte Spain", "(ES)"
+                    # (but not the TVE of "Star TVE")
                     - type: regex
                       field: name
                       action: replace
-                      pattern: "(?i)\\s+(Spain|TVE|\\(ES\\))\\s*$"
+                      pattern: "(?i)(?<!\\bStar)\\s+(Spain|TVE|\\(ES\\))\\s*$"
                       replacement: ""
                     # collapse repeated spaces again (removals above leave gaps)
                     - type: regex
@@ -453,7 +426,7 @@ spec:
                     - type: regex
                       field: name
                       action: replace
-                      pattern: "(?i)\\bFORMULA\\s*1\\b"
+                      pattern: "(?i)\\bF[OÓ]RMULA\\s*1\\b"
                       replacement: "F1"
                     # synonym: DAZN BAR 1 -> DAZN 1 Bar
                     - type: regex
@@ -461,6 +434,47 @@ spec:
                       action: replace
                       pattern: "(?i)^DAZN BAR (\\d+)"
                       replacement: "DAZN $1 Bar"
+                    # synonym: "MOVISTAR PLUS", "M+ PLUS +", "M+", "Movistar+" -> "Movistar Plus+"
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: "(?i)^(?:M\\+(?: PLUS)?\\s*\\+?|Movistar\\+)$"
+                      replacement: "Movistar Plus+"
+                    # synonym: "M+ CineEspañol", "M+ CINE ESPANOL", broken "ESPA?OL" -> "M+ Cine Español"
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: "(?i)\\bCine\\s*Espa(?:ñ|n|\\?)ol\\b"
+                      replacement: "Cine Español"
+                    # synonym: "BeMad TV", "Be Mad TV", "BedMad" -> "Be Mad"
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: "(?i)^Bed?\\s?Mad(?:\\s*TV)?$"
+                      replacement: "Be Mad"
+                    # accents where they belong, whether the stream has them or not:
+                    # "ACCION", "ACCIÓN" -> "Acción", so values carry the right accent
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: "(?i)\\bAcci[oó]n\\b"
+                      replacement: "Acción"
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: "(?i)\\bCl[aá]sicos\\b"
+                      replacement: "Clásicos"
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: "(?i)\\bFederaci[oó]n\\b"
+                      replacement: "Federación"
+                    # "Western" only for M+ (AMC Western keeps its English name)
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: "(?i)^M\\+ W[eé]stern\\b"
+                      replacement: "M+ Wéstern"
               transformers:
                 - type: setMetadata
                   name: "DAZN F1"
@@ -1252,7 +1266,7 @@ spec:
               channelNumber: 78
               matchers:
                 - <<: *match
-                  values: ["RFEF TV", "Primera Federacion", "PRIMIRA Federacion", "Canal 1 <1RFEF>", "Canal 2 <1RFEF>", "1° Federacion", "1° Federacion (LaLiga+)", "1° Federacion (MOVISTAR+)"]
+                  values: ["RFEF TV", "Primera Federación", "PRIMIRA Federación", "Canal 1 <1RFEF>", "Canal 2 <1RFEF>", "1° Federación", "1° Federación (LaLiga+)", "1° Federación (MOVISTAR+)"]
               transformers:
                 - type: setMetadata
                   name: "RFEF TV"
@@ -1431,7 +1445,7 @@ spec:
               channelNumber: 96
               matchers:
                 - <<: *match
-                  values: ["M+ PLUS", "Movistar+", "M+ Plus+", "M+", "M+ PLUS+", "M+ PLUS +"]
+                  values: ["Movistar Plus+"]
               transformers:
                 - type: setMetadata
                   name: "Movistar Plus+"
@@ -1491,7 +1505,7 @@ spec:
               channelNumber: 102
               matchers:
                 - <<: *match
-                  values: ["M+ Accion", "Accion"]
+                  values: ["M+ Acción", "Acción"]
               transformers:
                 - type: setMetadata
                   name: "M+ Acción"
@@ -1501,7 +1515,7 @@ spec:
               channelNumber: 103
               matchers:
                 - <<: *match
-                  values: ["M+ Cine Español", "M+ CINE ESPAnOL", "M+ CineEspañol", "M+ CINE ESPA?OL", "M+ Ñ"]
+                  values: ["M+ Cine Español", "M+ Ñ"]
               transformers:
                 - type: setMetadata
                   name: "M+ Cine Español"
@@ -1561,7 +1575,7 @@ spec:
               channelNumber: 109
               matchers:
                 - <<: *match
-                  values: ["M+ Western"]
+                  values: ["M+ Wéstern"]
               transformers:
                 - type: setMetadata
                   name: "M+ Wéstern"
@@ -1570,7 +1584,7 @@ spec:
               channelNumber: 110
               matchers:
                 - <<: *match
-                  values: ["M+ Clasicos"]
+                  values: ["M+ Clásicos"]
               transformers:
                 - type: setMetadata
                   name: "M+ Clásicos"
@@ -2046,7 +2060,7 @@ spec:
               channelNumber: 155
               matchers:
                 - <<: *match
-                  values: ["BeMad", "Be Mad", "BeMad TV", "Be Mad TV", "BedMad"]
+                  values: ["Be Mad"]
               transformers:
                 - type: setMetadata
                   name: "Be Mad"
@@ -2106,7 +2120,7 @@ spec:
               channelNumber: 160
               matchers:
                 - <<: *match
-                  values: ["La 1", "-1,", "La1"]
+                  values: ["La 1", "La1"]
               transformers:
                 - type: setMetadata
                   name: "La 1"
@@ -2177,7 +2191,7 @@ spec:
               channelNumber: 167
               matchers:
                 - <<: *match
-                  values: ["Star TVE", "Star"]
+                  values: ["Star TVE"]
               transformers:
                 - type: setMetadata
                   name: "Star TVE"
