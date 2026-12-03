@@ -9,7 +9,8 @@
 #     streams for it (keepEmptyChannels below).
 #   * "values" lists the stream names that feed that channel, after the
 #     "clean" steps (on DAZN F1) rewrite them: decorated letters (🄼🄾🅅...)
-#     turned into plain ones; emoji, "ES: ", quality tags, provider tags and
+#     turned into plain ones and accents dropped (write values without them:
+#     "M+ Accion", "Primera Federacion"); emoji, "ES: ", quality tags, provider tags and
 #     notes like (SOLO EVENTOS) or "...af8" removed; and synonyms unified:
 #     MOVISTAR/M. -> "M+" (and "M+ Cine X" -> "M+ X", except Cine Español),
 #     La Liga/LALIGA/LaLiga TV -> "LaLiga",
@@ -19,6 +20,9 @@
 #     like "M+ LaLiga" matches "MOVISTAR LA LIGA FHD", "⚽M. LALIGA HDR", ...
 #     Matching ignores upper/lower case. Each channel's matcher is
 #     "- <<: *match" (the shared template) plus its own "values".
+#   * Before pushing, run "uv run tests/check.py": it replays the matching over
+#     tests/streams.txt and shows every stream that changes channel. Add new
+#     names there; "uv run tests/check.py --update" accepts the new result.
 #   * Stream order is by points: each stream adds up the points of its M3U
 #     account (priorities.m3u, on the profile below; a group or channel can
 #     add its own, also negative), of its own feed (streamPriorities on the
@@ -164,6 +168,34 @@ spec:
                     # decorated letters to plain text: 🄼🄾🅅🄸🅂🅃🄰🅁 -> MOVISTAR (before removing emoji)
                     - type: normalizeUnicode
                       field: name
+                    # drop accents (á -> a, ...), so values are written without them:
+                    # "M+ Accion" matches "M+ ACCIÓN", "Primera Federacion" matches
+                    # "PRIMERA FEDERACIÓN". Ñ is kept. Case does not matter for matching.
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: "(?i)[áàâä]"
+                      replacement: "a"
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: "(?i)[éèêë]"
+                      replacement: "e"
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: "(?i)[íìîï]"
+                      replacement: "i"
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: "(?i)[óòôö]"
+                      replacement: "o"
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: "(?i)[úùûü]"
+                      replacement: "u"
                     # remove emoji and flags (🇪🇸, ⚽, 🔹, ...)
                     - type: regex
                       field: name
@@ -246,29 +278,13 @@ spec:
                       action: replace
                       pattern: "\\s{2,}"
                       replacement: " "
-                    # new algo
+                    # cut provider tails from where they start to the end of the name:
+                    # "- New Loop ...", "- New Era ...", "--> NEW ERA", "-- elcano",
+                    # "- - ...", "Shickat ..." (needs the spaces collapsed above)
                     - type: regex
                       field: name
                       action: replace
-                      pattern: "(?i)- +New (Loop|Era).*"
-                      replacement: ""
-                    # NEW ERA, etc tags
-                    - type: regex
-                      field: name
-                      action: replace
-                      pattern: "-->.*$"
-                      replacement: ""
-                    # shickat
-                    - type: regex
-                      field: name
-                      action: replace
-                      pattern: "(?i)Shickat.*$"
-                      replacement: ""
-                    # lo de elcano
-                    - type: regex
-                      field: name
-                      action: replace
-                      pattern: "- ?-.*"
+                      pattern: "(?i)\\s*(?:- +New (?:Loop|Era)|- ?-|Shickat).*$"
                       replacement: ""
                     # remove a short hash at the end: "...af8"
                     - type: regex
@@ -300,13 +316,7 @@ spec:
                       action: replace
                       pattern: "\\s*\\|\\s*(?=\\d+\\s*$)"
                       replacement: " "
-                    # Federacion con acento
-                    - type: regex
-                      field: name
-                      action: replace
-                      pattern: "(?i)Federacion"
-                      replacement: "Federación"
-                    # Short Nat Geo Wild name
+                    # synonym: National Geographic Wild -> Nat Geo Wild
                     - type: regex
                       field: name
                       action: replace
@@ -318,7 +328,7 @@ spec:
                       action: replace
                       pattern: "(?i)\\s+by\\s+@\\S+.*$"
                       replacement: ""
-                    # remove trailing asterisks
+                    # remove trailing asterisks: "DAZN Baloncesto ***"
                     - type: regex
                       field: name
                       action: replace
@@ -330,7 +340,7 @@ spec:
                       action: replace
                       pattern: "(?i)\\s+(Spain|TVE|\\(ES\\))\\s*$"
                       replacement: ""
-                    # collapse repeated spaces
+                    # collapse repeated spaces again (removals above leave gaps)
                     - type: regex
                       field: name
                       action: replace
@@ -443,7 +453,7 @@ spec:
                     - type: regex
                       field: name
                       action: replace
-                      pattern: "(?i)\\bF[OÓ]RMULA\\s*1\\b"
+                      pattern: "(?i)\\bFORMULA\\s*1\\b"
                       replacement: "F1"
                     # synonym: DAZN BAR 1 -> DAZN 1 Bar
                     - type: regex
@@ -1242,7 +1252,7 @@ spec:
               channelNumber: 78
               matchers:
                 - <<: *match
-                  values: ["RFEF TV", "Primera Federación", "PRIMIRA Federación", "Canal 1 <1RFEF>", "Canal 2 <1RFEF>", "1° Federación", "1° Federación (LaLiga+)", "1° Federación (MOVISTAR+)"]
+                  values: ["RFEF TV", "Primera Federacion", "PRIMIRA Federacion", "Canal 1 <1RFEF>", "Canal 2 <1RFEF>", "1° Federacion", "1° Federacion (LaLiga+)", "1° Federacion (MOVISTAR+)"]
               transformers:
                 - type: setMetadata
                   name: "RFEF TV"
@@ -1481,7 +1491,7 @@ spec:
               channelNumber: 102
               matchers:
                 - <<: *match
-                  values: ["M+ ACCION", "M+ Acción", "Accion"]
+                  values: ["M+ Accion", "Accion"]
               transformers:
                 - type: setMetadata
                   name: "M+ Acción"
@@ -1551,7 +1561,7 @@ spec:
               channelNumber: 109
               matchers:
                 - <<: *match
-                  values: ["M+ Wéstern"]
+                  values: ["M+ Western"]
               transformers:
                 - type: setMetadata
                   name: "M+ Wéstern"
@@ -1560,7 +1570,7 @@ spec:
               channelNumber: 110
               matchers:
                 - <<: *match
-                  values: ["M+ Clásicos", "M+ Clasicos"]
+                  values: ["M+ Clasicos"]
               transformers:
                 - type: setMetadata
                   name: "M+ Clásicos"

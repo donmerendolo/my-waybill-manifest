@@ -1,0 +1,1285 @@
+# Stream names for tests/check.py, one per line: real names seen in
+# Dispatcharr, every value of the manifest, and examples from its comments.
+-1,
+1PREMIER LEAGUE | DAZN 3
+1PREMIER LEAGUE | ESPN
+1PREMIER LEAGUE | NBC UNIVERSO
+1° Federación
+1° Federación (LaLiga+)
+1° Federación (MOVISTAR+)
+24 HORAS FHD
+24 HORAS HD
+24 HORAS SD
+24 Horas
+24H
+A Tres Series
+A&E
+A&E  HD
+A&E FHD
+A3 Series
+A3SERIES
+A3Series
+ADULT SWIM FHD
+AMC
+AMC Break
+AMC Crime
+AMC Living
+AMC Western
+ANTENA 3 FHD
+ANTENA 3 HD
+ANTENA 3 SD
+ATRESERIES HD (DTV)
+ATRESERIES HD (P)
+AXN
+AXN FHD
+AXN HD (DTV)
+AXN Movies
+AYM SPORTS
+Accion
+Animal Planet HD (DTV)
+Antena 3
+Arena Fight
+Atrescine
+Atreseries
+BEMAD
+BEMAD TV FHD
+BEMAD TV HD
+BOING
+BOM Cine
+Be Mad
+Be Mad TV
+BeMad
+BeMad TV
+BedMad
+Boing
+CINE ESTELAR
+CINEMA
+CINEMA DINAMITA
+CINEMA HD
+CLAN OP1
+CLAN OP2
+CUATRO FHD
+CUATRO HD
+CUATRO SD
+Calle 13
+Canal 1 <1RFEF>
+Canal 2 <1RFEF>
+Canal 24 horas
+Canal Cocina
+Canal Hollywood
+Canal Motor
+Canal de Tenis
+Canal+ Action
+Canal+ Sport
+Canal+ Sport 2
+Canal+ Sport 3
+Canal+ Sport 3 PL
+CineCanal HD CH (DTV)
+Clan
+Comedy Central
+Concert Channel
+Cosmo
+Cosmos
+Cuatro
+Curiosity Chanell
+DARK
+DAZN 1
+DAZN 1 Bar
+DAZN 1 FHD
+DAZN 1 HD
+DAZN 2
+DAZN 2 Bar
+DAZN 2 FHD
+DAZN 2 HD
+DAZN 3
+DAZN 3 FHD
+DAZN 4
+DAZN 4 FHD
+DAZN ACB
+DAZN Baloncesto
+DAZN Baloncesto 1
+DAZN Baloncesto 2
+DAZN Baloncesto 2 1080p **
+DAZN Baloncesto 2 FHD
+DAZN Baloncesto 3
+DAZN Baloncesto 3 FHD
+DAZN Baloncesto FHD
+DAZN F1
+DAZN F1 4K
+DAZN F1 FHD
+DAZN F1 HD
+DAZN F1 Res
+DAZN FIFA 1
+DAZN FIFA 2
+DAZN FIFA 3
+DAZN FIFA 4
+DAZN LA LIGA 4 FHD
+DAZN LALIGA 3 HD
+DAZN LALIGA 4 HD
+DAZN LALIGA 5
+DAZN LaLiga
+DAZN LaLiga 1
+DAZN LaLiga 2
+DAZN LaLiga 3
+DAZN LaLiga 4
+DAZN LaLiga 5
+DAZN LaLiga 6
+DAZN MotoGP
+DBike
+DISTRITO COMEDIA
+DKISS
+DKISS SD
+DMAX
+DMAX FHD
+DMAX HD
+DREAMWORKS
+DZN L!G 2 FHD
+DZN L.L!G 2 HD
+DZN L@ L!G@ SD
+DZN L@L!G@ FHD
+DZN L∆L!G∆ HD
+Dark Red
+Dark Rojo
+Dazn LaLiga 3 HD
+Dazn laliga FHD
+Discovery
+Discovery Channel
+Discovery Familia FHD
+Discovery Familia HD
+Discovery Home & Health HD (DTV)
+Discovery ID
+Discovery ID HD
+Discovery Theater HD
+Discovery Turbo HD (DTV)
+Discovery World HD (DTV)
+Discovery en Español
+Disney Channel
+Divinity
+DreamWorks
+DreamWorks Kids
+E! HD
+ENERGY FHD
+ENERGY HD
+ES MV| DAZN 1 FHD
+ES MV| DAZN 1 HD
+ES MV| DAZN 1 SD
+ES MV| DAZN 2 FHD
+ES MV| DAZN 2 HD
+ES MV| DAZN 2 SD
+ES MV| DAZN 3 FHD
+ES MV| DAZN 3 HD
+ES MV| DAZN 3 SD
+ES MV| DAZN 4 FHD
+ES MV| DAZN 4 HD
+ES MV| DAZN 4 SD
+ES MV| DAZN Baloncesto 2 FHD
+ES MV| DAZN Baloncesto 2 HD
+ES MV| DAZN Baloncesto 2 SD
+ES MV| DAZN Baloncesto 3 FHD
+ES MV| DAZN Baloncesto 3 HD
+ES MV| DAZN Baloncesto 3 SD
+ES MV| DAZN Baloncesto FHD
+ES MV| DAZN Baloncesto HD
+ES MV| DAZN Baloncesto SD
+ES MV| DAZN F1 FHD
+ES MV| DAZN F1 HD
+ES MV| DAZN F1 SD
+ES MV| DAZN LALIGA 2 FHD
+ES MV| DAZN LALIGA 2 HD
+ES MV| DAZN LALIGA 2 SD
+ES MV| DAZN LALIGA FHD
+ES MV| DAZN LALIGA HD
+ES MV| DAZN LALIGA SD
+ES MV| DAZN MotoGP FHD
+ES MV| DAZN MotoGP HD
+ES MV| DAZN MotoGP SD
+ES MV| LALIGA TV HYPERMOTION 2 FHD
+ES MV| LALIGA TV HYPERMOTION 2 HD
+ES MV| LALIGA TV HYPERMOTION 2 SD
+ES MV| LALIGA TV HYPERMOTION FHD
+ES MV| LALIGA TV HYPERMOTION HD
+ES MV| LALIGA TV HYPERMOTION SD
+ES MV| M+ Baloncesto 2 FHD
+ES MV| M+ Baloncesto 2 HD
+ES MV| M+ Baloncesto 2 SD
+ES MV| M+ Baloncesto 3 FHD
+ES MV| M+ Baloncesto 3 HD
+ES MV| M+ Baloncesto 3 SD
+ES MV| M+ Baloncesto 4 FHD
+ES MV| M+ Baloncesto 4 HD
+ES MV| M+ Baloncesto 4 SD
+ES MV| M+ Baloncesto 5 FHD
+ES MV| M+ Baloncesto 5 HD
+ES MV| M+ Baloncesto 5 SD
+ES MV| M+ Baloncesto FHD
+ES MV| M+ Baloncesto HD
+ES MV| M+ Baloncesto SD
+ES MV| M+ Deportes 2 FHD
+ES MV| M+ Deportes 2 HD
+ES MV| M+ Deportes 2 SD
+ES MV| M+ Deportes 3 FHD
+ES MV| M+ Deportes 3 HD
+ES MV| M+ Deportes 3 SD
+ES MV| M+ Deportes 4 FHD
+ES MV| M+ Deportes 4 HD
+ES MV| M+ Deportes 4 SD
+ES MV| M+ Deportes 5 FHD
+ES MV| M+ Deportes 5 HD
+ES MV| M+ Deportes 5 SD
+ES MV| M+ Deportes 6 HD
+ES MV| M+ Deportes 6 SD
+ES MV| M+ Deportes FHD
+ES MV| M+ Deportes HD
+ES MV| M+ Deportes SD
+ES MV| M+ Golf 2 FHD
+ES MV| M+ Golf 2 HD
+ES MV| M+ Golf 2 SD
+ES MV| M+ Golf FHD
+ES MV| M+ Golf HD
+ES MV| M+ Golf SD
+ES MV| M+ LALIGA 2 HDR
+ES MV| M+ LALIGA HDR
+ES MV| M+ LALIGA TV 2 FHD
+ES MV| M+ LALIGA TV 2 HD
+ES MV| M+ LALIGA TV 2 SD
+ES MV| M+ LALIGA TV 3 FHD
+ES MV| M+ LALIGA TV 3 HD
+ES MV| M+ LALIGA TV 3 SD
+ES MV| M+ LALIGA TV FHD
+ES MV| M+ LALIGA TV HD
+ES MV| M+ LALIGA TV SD
+ES MV| M+ Vamos 2 FHD
+ES MV| M+ Vamos 2 HD
+ES MV| M+ Vamos 2 SD
+ES MV| M+ Vamos 3 FHD
+ES MV| M+ Vamos 3 HD
+ES MV| M+ Vamos 3 SD
+ES MV| Primera Federación FHD
+ES MV| Primera Federación HD
+ES MV| Primera Federación SD
+ES | Anime Visión
+ES | Anime Visión Classics
+ES | DAZN LALIGA FHD
+ES | DAZN LALIGA HD
+ES | DAZN LALIGA SD
+ES | DAZN Moto GP FHD
+ES | DAZN Moto GP HD
+ES | FIBA TV FHD
+ES | FIBA TV HD
+ES | FIBA TV SD
+ES | M+ Vamos FHD
+ES | M+ Vamos HD
+ES | M+ Vamos SD
+ES | Movistar Plus+ FHD
+ES | Movistar Plus+ HD
+ES | Movistar Plus+ SD
+ES-  24 Horas (VDF)
+ES-  ANTENA 3 HD (VDF)
+ES-  AXN HD (VDF)
+ES-  Atreseries (VDF)
+ES-  Boing (VDF)
+ES-  CANAL GALERIA (VDF)
+ES-  CANAL INVITADO (VDF)
+ES-  CANAL INVITADO 2 (VDF)
+ES-  CUATRO HD (VDF)
+ES-  Canal Hollywood HD (VDF)
+ES-  Cazavisión (VDF)
+ES-  Clan (VDF)
+ES-  Cosmo HD (VDF)
+ES-  DARK (VDF)
+ES-  DAZN 1 FHD
+ES-  DAZN 1 HD
+ES-  DAZN 1 SD
+ES-  DAZN 2 FHD
+ES-  DAZN 2 HD
+ES-  DAZN 2 SD
+ES-  DAZN F1® FHD
+ES-  DAZN F1® HD
+ES-  DAZN F1® SD
+ES-  DEUTSCHE WELLE (VDF)
+ES-  DIVINITY (VDF)
+ES-  DKISS (VDF)
+ES-  DMAX (VDF)
+ES-  Decasa (VDF)
+ES-  Discovery (VDF)
+ES-  ENERGY (VDF)
+ES-  EUROSPORT 1 HD (VDF)
+ES-  Eurosport 1 FHD
+ES-  Eurosport 1 HD
+ES-  Eurosport 1 SD
+ES-  Eurosport 2 (VDF)
+ES-  Eurosport 2 FHD
+ES-  Eurosport 2 HD
+ES-  Eurosport 2 SD
+ES-  GOL (VDF)
+ES-  Historia (VDF)
+ES-  LA SEXTA HD (VDF)
+ES-  La 1 HD (VDF)
+ES-  La 2 (VDF)
+ES-  MEGA (VDF)
+ES-  NEOX (VDF)
+ES-  NOVA (VDF)
+ES-  Nat Geo Wild HD (VDF)
+ES-  National Geographic HD (VDF)
+ES-  Odisea (VDF)
+ES-  PRO TV (VDF)
+ES-  REAL MADRID TV HD (VDF)
+ES-  SELEKT (VDF)
+ES-  STAR Channel HD (VDF)
+ES-  TCM HD (VDF)
+ES-  TELECINCO HD (VDF)
+ES-  TEN (VDF)
+ES-  TVP (VDF)
+ES-  Teledeporte (VDF)
+ES-  VE PLUS (VDF)
+ES-  Vin TV (VDF)
+ES-  Warner TV HD (VDF)
+ES- Red Bull TV FHD
+ES- Red Bull TV HD
+ES- Red Bull TV SD
+ES- Tennis Channel
+ES: (FHD REPUESTO) DAZN F1
+ES: (FHD REPUESTO) DAZN LALIGA
+ES: (FHD REPUESTO) M+ LALIGA
+ES: (FHD) DAZN 1
+ES: (FHD) DAZN F1
+ES: (FHD) DAZN LALIGA
+ES: (FHD) DAZN LALIGA 2
+ES: (FHD) LALIGA TV HYPERMOTION
+ES: (FHD) LALIGA TV HYPERMOTION 2
+ES: (FHD) LALIGA TV HYPERMOTION 3
+ES: (FHD) M+ DEPORTES
+ES: (FHD) M+ LALIGA
+ES: (FHD) M+ LALIGA TV 2
+ES: (FHD) M+ LALIGA TV 3
+ES: (FHD) M+ LALIGA TV 4
+ES: (FHD) M+ LALIGA TV BAR
+ES: (FHD) M+ VAMOS
+ES: (HD REPUESTO) DAZN F1
+ES: (HD REPUESTO) DAZN LALIGA
+ES: (HD REPUESTO) M+ LALIGA
+ES: (HD REPUESTO2) DAZN LALIGA
+ES: (HD) DAZN 1
+ES: (HD) DAZN F1
+ES: (HD) DAZN LALIGA
+ES: (HD) DAZN LALIGA 2
+ES: (HD) LALIGA TV HYPERMOTION
+ES: (HD) LALIGA TV HYPERMOTION 2
+ES: (HD) LALIGA TV HYPERMOTION 3
+ES: (HD) M+ DEPORTES
+ES: (HD) M+ LALIGA
+ES: (HD) M+ LALIGA TV 2
+ES: (HD) M+ LALIGA TV 3
+ES: (HD) M+ LALIGA TV 4
+ES: (HD) M+ LALIGA TV BAR
+ES: (HD) M+ VAMOS
+ES: (SD) DAZN 1
+ES: 13 CULTURA
+ES: 13 POP
+ES: 1A FEDERACION BAR
+ES: 4K TRAVEL TV
+ES: ACTUALIDAD 360
+ES: ADVENTURE SPORTS TV
+ES: AXN VOS
+ES: BFM TV
+ES: BON DIA TV
+ES: CANAL 11 INTERNACIONAL
+ES: CANAL DECASA FHD
+ES: CANAL DECASA HD
+ES: CANAL GALERIA
+ES: CANAL INVITADO
+ES: CANAL INVITADO 2
+ES: CARTOON CLASSICS
+ES: CAZAVISIóN
+ES: CINE FEEL GOOD VERDI TV
+ES: CINE WESTERN
+ES: CINES VERDI TV
+ES: CONDAVISION
+ES: CRIMEN & HISTORIA
+ES: DECASA
+ES: DESCUBRE TIVIFY
+ES: DEUTSCHE WELLE
+ES: DFB PLAY TV
+ES: DISNEYJR  SD
+ES: DISNEYJR FHD
+ES: DISNEYJR HD
+ES: DISTRITO TV
+ES: DOCTOR WHO
+ES: ECUAVISA
+ES: ESPN DEPORTES FHD
+ES: ESPORT 3
+ES: ETB BASQUE
+ES: EUROPEAN LEAGUE OF FOOTBALL
+ES: FAILARMY
+ES: FLAMENCO AUDITORIO
+ES: FUEL TV
+ES: GROSS OUT TV
+ES: HISTORIA Y ACTUALIDAD
+ES: HISTORIA Y VIDA
+ES: HOMEFUL
+ES: HORSE TV FHD
+ES: HORSE TV HD
+ES: INFAST
+ES: INTROUBLE
+ES: INWONDER
+ES: LA 7
+ES: LA 8
+ES: LA OTRA
+ES: LA OTRA  SD
+ES: LA OTRA FHD
+ES: LA OTRA HD
+ES: LALIGA INSIDE
+ES: La Septima FHD
+ES: La Septima HD
+ES: La Septima SD
+ES: M+ COPA DEL REY FHD
+ES: M+ ELLAS V FHD
+ES: M+ ELLAS V HD
+ES: MOVISTAR PLUS+ 2 FHD
+ES: MOVISTAR PLUS+ 2 HD
+ES: MUNDO SERIES
+ES: NATURE TIME
+ES: NATURESCAPE
+ES: NBA REPLAY 1 (EN)
+ES: NBA REPLAY 2 (EN)
+ES: NBA REPLAY 3 (EN)
+ES: NBA REPLAY 4 (EN)
+ES: NBA REPLAY 5 (EN)
+ES: NEWSMAX TV
+ES: NICKELODEON  SD
+ES: NICKELODEON FHD
+ES: OUTTV
+ES: PARAMOUNT CHANNEL
+ES: PARAMOUNT NETWORK
+ES: PEOPLE ARE AWESOME
+ES: PLANET HORROR
+ES: POCOYO
+ES: PRO TV
+ES: QWEST TV
+ES: RED BULL TV
+ES: RED BULL TV FHD
+ES: RED BULL TV HD
+ES: RFEF TV 1 FHD
+ES: RFEF TV 10 FHD
+ES: RFEF TV 2 FHD
+ES: RFEF TV 3 FHD
+ES: RFEF TV 4 FHD
+ES: RFEF TV 5 FHD
+ES: RFEF TV 6 FHD
+ES: RFEF TV 7 FHD
+ES: RFEF TV 8 FHD
+ES: RFEF TV 9 FHD
+ES: SELEKT
+ES: SIC NOTICIAS
+ES: SUPER 3-33
+ES: TAC 12
+ES: TELEONUBA
+ES: TELESAFOR
+ES: TELESUR
+ES: THE PET COLLECTIVE
+ES: TOP GEAR
+ES: TPA8
+ES: TUYA TV
+ES: TV CANARIA
+ES: TV CANARIA FHD
+ES: TV CANARIA HD
+ES: TV RIPOLLèS
+ES: TVP
+ES: UBEAT FHD
+ES: UBEAT HD
+ES: VALLèS VISIO
+ES: VE PLUS
+ES: VIAJES Y SABORES
+ES: VIN TV
+ES: VIN TV FHD
+ES: VIN TV HD
+ES: WARNER  SD
+ES: WARNER FHD
+ES: WARNER HD
+ES: WEATHERSPY
+ES: X-MO
+ES: XTREM SPORTS
+ES: ZENLIFE
+ES: ZUT TV
+ESPN 1 CH HD
+ESPN 2 | CH
+ESPN 4 | SUR
+ESPN 5
+ESPN 5 SUR
+ESPN 6
+ESPN 7 HD
+ESPN DEPORTES
+ESPN PREMIUM | CH
+ES_13 Cultura
+ES_13 POP
+ES_4K Travel TV
+ES_AXN
+ES_AXN VOS
+ES_Actualidad 360
+ES_Adventure Sports TV
+ES_Antena 3
+ES_Atreseries
+ES_BFM TV
+ES_Boing
+ES_Bon Dia TV
+ES_Canal 11 Internacional
+ES_Canal 24 horas
+ES_Cartoon Classics
+ES_Cine Western
+ES_Clan
+ES_Condavisión
+ES_Crimen & Historia
+ES_Cuatro
+ES_DARK
+ES_DFB Play TV
+ES_DKISS
+ES_Descubre Tivify
+ES_Distrito TV
+ES_Divinity
+ES_Doctor Who
+ES_ETB Basque
+ES_Ecuavisa
+ES_Energy
+ES_Esport 3
+ES_European League of Football
+ES_FDF
+ES_FailArmy
+ES_Flamenco Auditorio
+ES_Fuel TV
+ES_Historia
+ES_Historia y Actualidad
+ES_Historia y Vida
+ES_Hollywood
+ES_Homeful
+ES_INFAST
+ES_INTROUBLE
+ES_INWONDER
+ES_LALIGA Inside
+ES_La 1
+ES_La 2
+ES_La 7
+ES_La 8
+ES_La Otra
+ES_La Sexta
+ES_Mega
+ES_Mundo Series
+ES_Nature Time
+ES_Naturescape
+ES_Neox
+ES_Newsmax TV
+ES_Nova
+ES_Odisea
+ES_Paramount Network
+ES_People Are Awesome
+ES_Pocoyó
+ES_Qwest TV
+ES_Red Bull TV
+ES_SIC Noticias
+ES_Super 3-33
+ES_TAC 12
+ES_TPA8
+ES_TV Canaria
+ES_TV Ripollès
+ES_Telecinco
+ES_Teledeporte
+ES_Teleonuba
+ES_Telesafor
+ES_Telesur
+ES_Tennis Channel
+ES_The Pet Collective
+ES_Top Gear
+ES_Tuya TV
+ES_Vallès Visió
+ES_Viajes y Sabores
+ES_WeatherSpy
+ES_Xtrem Sports
+ES_ZUT TV
+ES_ZenLIFE
+ES| Antena 3 FHD
+ES| Antena 3 HD
+ES| Antena 3 SD
+ES| Atreseries FHD
+ES| Atreseries HD
+ES| Atreseries SD
+ES| Boing FHD
+ES| Boing HD
+ES| Boing SD
+ES| Clan FHD
+ES| Clan HD
+ES| Clan SD
+ES| Cuatro FHD
+ES| Cuatro HD
+ES| Cuatro SD
+ES| DAZN F1 Res FHD
+ES| DAZN F1 Res HD
+ES| DAZN F1 Res SD
+ES| DAZN LALIGA 2 FHD
+ES| DAZN LALIGA 2 HD
+ES| DAZN LALIGA 2 SD
+ES| DAZN LALIGA 3 FHD
+ES| DAZN LALIGA 3 HD
+ES| DAZN LALIGA 3 SD
+ES| DAZN LALIGA FHD
+ES| DAZN LALIGA HD
+ES| DAZN LALIGA SD
+ES| DAZN Moto GP FHD
+ES| DAZN Moto GP HD
+ES| DAZN Moto GP SD
+ES| DKISS FHD
+ES| DKISS HD
+ES| DKISS SD
+ES| DisneyJr FHD
+ES| DisneyJr HD
+ES| DisneyJr SD
+ES| Divinity FHD
+ES| Divinity HD
+ES| Divinity SD
+ES| Dreamworks FHD
+ES| Dreamworks HD
+ES| Dreamworks SD
+ES| Energy FHD
+ES| Energy HD
+ES| Energy SD
+ES| Eurosport 1 FHD
+ES| Eurosport 1 HD
+ES| Eurosport 1 SD
+ES| Eurosport 2 FHD
+ES| Eurosport 2 HD
+ES| Eurosport 2 SD
+ES| FDF FHD
+ES| FDF HD
+ES| FDF SD
+ES| GOL FHD
+ES| GOL HD
+ES| GOL SD
+ES| Horse TV FHD
+ES| Horse TV HD
+ES| Horse TV SD
+ES| LALIGATV HYPERMOTION 2 FHD
+ES| LALIGATV HYPERMOTION 2 HD
+ES| LALIGATV HYPERMOTION 2 SD
+ES| LALIGATV HYPERMOTION 3 FHD
+ES| LALIGATV HYPERMOTION 3 HD
+ES| LALIGATV HYPERMOTION 3 SD
+ES| LALIGATV HYPERMOTION FHD
+ES| LALIGATV HYPERMOTION HD
+ES| LALIGATV HYPERMOTION SD
+ES| La 1 FHD
+ES| La 1 HD
+ES| La 1 SD
+ES| La 2 FHD
+ES| La 2 HD
+ES| La 2 SD
+ES| La Septima FHD
+ES| La Septima HD
+ES| La Septima SD
+ES| M LALIGA 2 FHD
+ES| M LALIGA 2 HD
+ES| M LALIGA 2 HDR
+ES| M LALIGA 2 SD
+ES| M LALIGA 3 FHD
+ES| M LALIGA 3 HD
+ES| M LALIGA 3 SD
+ES| M LALIGA 4 FHD
+ES| M LALIGA 4 HD
+ES| M LALIGA 4 SD
+ES| M LALIGA 5 FHD
+ES| M LALIGA 5 HD
+ES| M LALIGA 5 SD
+ES| M LALIGA 6 FHD
+ES| M LALIGA 6 HD
+ES| M LALIGA 6 SD
+ES| M LALIGA FHD
+ES| M LALIGA HD
+ES| M LALIGA HDR
+ES| M LALIGA SD
+ES| Neox FHD
+ES| Neox HD
+ES| Neox SD
+ES| Nickelodeon FHD
+ES| Nickelodeon HD
+ES| Nickelodeon SD
+ES| Nova FHD
+ES| Nova HD
+ES| Nova SD
+ES| Odisea 4K
+ES| Orange |DAZN Baloncesto 2 FHD
+ES| Orange |DAZN Baloncesto 2 HD
+ES| Orange |DAZN Baloncesto 2 SD
+ES| Orange |DAZN Baloncesto 3 FHD
+ES| Orange |DAZN Baloncesto 3 HD
+ES| Orange |DAZN Baloncesto 3 SD
+ES| Orange |DAZN Baloncesto FHD
+ES| Orange |DAZN Baloncesto HD
+ES| Orange |DAZN Baloncesto SD
+ES| Real Madrid FHD
+ES| Real Madrid HD
+ES| Real Madrid SD
+ES| Telecinco FHD
+ES| Telecinco HD
+ES| Telecinco SD
+ES| Teledeporte FHD
+ES| Teledeporte HD
+ES| Teledeporte SD
+ES| laSexta FHD
+ES| laSexta HD
+ES| laSexta SD
+ES|| 24H (ZAP) SD
+ES|| 24H(ZAP) FHD
+ES|| 24H(ZAP) HD
+ES|| Antena 3 (ZAP) SD
+ES|| Antena 3(ZAP) FHD
+ES|| Antena 3(ZAP) HD
+ES|| Atreseries (ZAP) SD
+ES|| Atreseries(ZAP) FHD
+ES|| Atreseries(ZAP) HD
+ES|| Axn (ZAP) SD
+ES|| Axn(ZAP) FHD
+ES|| Axn(ZAP) HD
+ES|| Boing (ZAP) SD
+ES|| Boing(ZAP) FHD
+ES|| Boing(ZAP) HD
+ES|| Clan (ZAP) FHD
+ES|| Clan (ZAP) HD
+ES|| Clan (ZAP) SD
+ES|| Comedy Central (ZAP) SD
+ES|| Comedy Central(ZAP) FHD
+ES|| Comedy Central(ZAP) HD
+ES|| Cuatro (ZAP) SD
+ES|| Cuatro(ZAP) FHD
+ES|| Cuatro(ZAP) HD
+ES|| Dark (ZAP) SD
+ES|| Dark(ZAP) FHD
+ES|| Dark(ZAP) HD
+ES|| Discovery Channel (ZAP) SD
+ES|| Discovery Channel(ZAP) FHD
+ES|| Discovery Channel(ZAP) HD
+ES|| Disneyjr (ZAP) SD
+ES|| Disneyjr(ZAP) FHD
+ES|| Disneyjr(ZAP) HD
+ES|| Divinity (ZAP) SD
+ES|| Divinity(ZAP) FHD
+ES|| Divinity(ZAP) HD
+ES|| Dkiss (ZAP) SD
+ES|| Dkiss(ZAP) FHD
+ES|| Dkiss(ZAP) HD
+ES|| Dmax (ZAP) SD
+ES|| Dmax(ZAP) FHD
+ES|| Dmax(ZAP) HD
+ES|| Energy (ZAP) SD
+ES|| Energy(ZAP) FHD
+ES|| Energy(ZAP) HD
+ES|| Eurosport 1 (ZAP) SD
+ES|| Eurosport 1(ZAP) FHD
+ES|| Eurosport 1(ZAP) HD
+ES|| Eurosport 2 (ZAP) SD
+ES|| Eurosport 2(ZAP) FHD
+ES|| Eurosport 2(ZAP) HD
+ES|| Fdf (ZAP) SD
+ES|| Fdf(ZAP) FHD
+ES|| Fdf(ZAP) HD
+ES|| Historia (ZAP) FHD
+ES|| Historia (ZAP) HD
+ES|| Historia (ZAP) SD
+ES|| Hollywood (ZAP) FHD
+ES|| Hollywood (ZAP) HD
+ES|| Hollywood (ZAP) SD
+ES|| La 2 (ZAP) FHD
+ES|| La 2 (ZAP) HD
+ES|| La 2 (ZAP) SD
+ES|| La Otra (ZAP) SD
+ES|| La Otra(ZAP) FHD
+ES|| La Otra(ZAP) HD
+ES|| La Sexta
+ES|| La1 (ZAP) FHD
+ES|| La1 (ZAP) HD
+ES|| La1 (ZAP) SD
+ES|| Mega (ZAP) SD
+ES|| Mega(ZAP) FHD
+ES|| Mega(ZAP) HD
+ES|| Nat Geo Wild (ZAP) SD
+ES|| Nat Geo Wild(ZAP) FHD
+ES|| Nat Geo Wild(ZAP) HD
+ES|| Nat Geographic (ZAP) SD
+ES|| Nat Geographic(ZAP) FHD
+ES|| Nat Geographic(ZAP) HD
+ES|| Neox (ZAP) SD
+ES|| Neox(ZAP) FHD
+ES|| Neox(ZAP) HD
+ES|| Nickelodeon (ZAP) SD
+ES|| Nickelodeon(ZAP) FHD
+ES|| Nova (ZAP) SD
+ES|| Nova(ZAP) FHD
+ES|| Nova(ZAP) HD
+ES|| Odisea (ZAP) SD
+ES|| Odisea 4K
+ES|| Odisea(ZAP) FHD
+ES|| Odisea(ZAP) HD
+ES|| Real Madrid Tv (ZAP) SD
+ES|| Real Madrid Tv(ZAP) FHD
+ES|| Real Madrid Tv(ZAP) HD
+ES|| Star Channel (ZAP) SD
+ES|| Star Channel(ZAP) FHD
+ES|| Star Channel(ZAP) HD
+ES|| Syfy (ZAP) SD
+ES|| Syfy(ZAP) FHD
+ES|| Syfy(ZAP) HD
+ES|| Tcm (ZAP) SD
+ES|| Tcm(ZAP) FHD
+ES|| Tcm(ZAP) HD
+ES|| Telecinco (ZAP) SD
+ES|| Telecinco(ZAP) FHD
+ES|| Telecinco(ZAP) HD
+ES|| Teledeporte (ZAP) SD
+ES|| Teledeporte(ZAP) FHD
+ES|| Teledeporte(ZAP) HD
+ES|| Ten (ZAP) SD
+ES|| Ten(ZAP) FHD
+ES|| Ten(ZAP) HD
+ES|| Trecetv (ZAP) SD
+ES|| Trecetv(ZAP) FHD
+ES|| Trecetv(ZAP) HD
+ES|| Warner (ZAP) SD
+ES|| Warner(ZAP) FHD
+ES|| Warner(ZAP) HD
+EUROPA EUROPA
+EUROPA EUROPA HD (DTV)
+EUROSPORT 1 HD
+EUROSPORT 2 FHD
+EUROSPORT 2 HD
+EUROSPORT FHD
+Energy
+Eurosport
+Eurosport 1
+Eurosport 2
+FDF
+FDF FHD
+FDF HD
+FILM & ARTS
+FOOD NETWORK
+FOX DEPORTES
+FOX ONE
+FOX Premium UFC
+FOX Sports 1
+FOX Sports 1 (US)
+FOX Sports 2
+FOX Sports 2 (US)
+FUTBOL DZ ES
+FUTBOL DZ ES  1 FHD
+FUTBOL DZ ES 2
+FUTBOL DZ ES 2 FHD
+FUTBOL ES
+FUTBOL ES 2
+FUTBOL ES 2  FHD
+FUTBOL ES 3
+FUTBOL ES 3 FHD
+FUTBOL ES FHD
+FX HD (DTV)
+Fight Box HD
+Film+
+Food Network
+Food Network HD
+GOL
+GOL PLAY FHD
+GOL Play
+GOLDEN HD
+H2 History HD (DTV)
+HBO
+HBO 2 HD
+HBO 2 HD (DTV)
+HBO FAMILY
+HBO FAMILY HD (DTV)
+HBO HD
+HBO HD (DTV)
+HBO MUNDI
+HBO MUNDI HD
+HBO PLUS  HD (DTV)
+HBO PLUS HD
+HBO PLUS HD (DTV)
+HBO POP
+HBO POP FHD
+HBO POP HD
+HBO SIGNATURE HD
+HBO SIGNATURE HD (DTV)
+HBO XTREME
+HBO XTREME HD
+HGTV HD (DTV)
+Hispan TV
+Historia
+History Channel HD
+Hollywood
+L. CAMP
+L. CAMP 2
+L. CAMP 2  FHD
+L. CAMP 3
+L. CAMP FHD
+L.BAR
+L@L!G TV x ʍ+  HD
+L@L!g@ TV x ʍ+ FHD
+LA 1 FHD
+LA 1 HD
+LA 1 SD
+LA 2 FHD
+LA 2 HD
+LA 2 SD
+LA SEXTA FHD
+LA SEXTA HD
+LA SEXTA SD
+LALIGA TV 7 POR M+ HD
+LAS ESTRELLAS
+LAS ESTRELLAS HD
+LIGA ENDESA 1
+LIGA ENDESA 2
+LIGA ENDESA 3
+LIGA ENDESA 4
+LIGA ENDESA 5
+LIGADECAMPEONES POR M+
+LIGATV BAR
+LIGATV BAR SD
+LOVE NATURE HD (DTV)
+La 1
+La 1 TVE 1080p **
+La 2
+La Sexta
+La1
+LaLiga Bar
+LaLiga Hypermotion
+LaLiga Hypermotion 1
+LaLiga Hypermotion 10
+LaLiga Hypermotion 11
+LaLiga Hypermotion 12
+LaLiga Hypermotion 2
+LaLiga Hypermotion 3
+LaLiga Hypermotion 4
+LaLiga Hypermotion 5
+LaLiga Hypermotion 6
+LaLiga Hypermotion 7
+LaLiga Hypermotion 8
+LaLiga Hypermotion 9
+LaLiga TV 2 POR M+
+LaLiga TV 2 POR M+ HD
+LaLiga TV 2 por M+ FHD
+LaLiga TV 3 por M+  HD
+LaLiga TV 3 por M+ FHD
+LaLiga TV 4 POR M+
+LaLiga TV 5 POR M+ HD
+LaLiga TV 6 POR M+ HD
+LaLiga TV Bar
+LaLiga TV HYPERMOTION  3 HD
+LaLiga TV HYPERMOTION 2 FHD
+LaLiga TV HYPERMOTION 2 HD
+LaLiga TV HYPERMOTION 2 SD
+LaLiga TV HYPERMOTION 3 SD
+LaLiga TV HYPERMOTION 4 HD
+LaLiga TV HYPERMOTION 5
+LaLiga TV HYPERMOTION FHD
+LaLiga TV HYPERMOTION HD
+LaLiga TV HYPERMOTION SD
+LaLiga TV x ʍ+
+LaLiga x ʍ+
+LaSexta
+L∆ L!G@ TV x ʍ+
+M+
+M+  DEPORTES 1 SD
+M+ ACCION
+M+ ACCIÓN
+M+ Acción
+M+ Baloncesto
+M+ Baloncesto 1
+M+ Baloncesto 2
+M+ Baloncesto 3
+M+ Baloncesto 3 FHDp **
+M+ Baloncesto 4
+M+ Baloncesto 5
+M+ CINE ESPA?OL
+M+ CINE ESPAnOL
+M+ Cine Español
+M+ CineEspañol
+M+ Clasicos
+M+ Clásicos
+M+ Comedia
+M+ DEPORTES  5 HD
+M+ DEPORTES 1 FHD
+M+ DEPORTES 2 FHD
+M+ DEPORTES 2 HD
+M+ DEPORTES 3 FHD
+M+ DEPORTES 3 HD
+M+ DEPORTES 4 FHD
+M+ DEPORTES 4 HD
+M+ DEPORTES 5 FHD
+M+ DEPORTES 6 Fhd
+M+ DEPORTES 6 HD
+M+ DEPORTES FHD
+M+ DEPORTES HD
+M+ DEPORTES SD
+M+ DOCUMENTALES
+M+ Deportes
+M+ Deportes 1
+M+ Deportes 2
+M+ Deportes 3
+M+ Deportes 4
+M+ Deportes 5
+M+ Deportes 6
+M+ Deportes 6 1080p **
+M+ Deportes 7
+M+ Deportes 7 1080p **
+M+ Deportes 8
+M+ Documentales
+M+ Drama
+M+ Estrenos
+M+ GOL HD
+M+ GOLF 2 FHD
+M+ GOLF 2 HD
+M+ GOLF FHD
+M+ GOLF HD
+M+ Golf
+M+ Golf 2
+M+ HITS
+M+ Hits
+M+ Indie
+M+ LIGADECAMPEONES
+M+ LaLiga
+M+ LaLiga 1
+M+ LaLiga 10
+M+ LaLiga 2
+M+ LaLiga 3
+M+ LaLiga 4
+M+ LaLiga 5
+M+ LaLiga 6
+M+ LaLiga 7
+M+ LaLiga 8
+M+ LaLiga 9
+M+ LaLiga Bar
+M+ LaLiga Bar TV
+M+ Liga de Campeones
+M+ Liga de Campeones 1
+M+ Liga de Campeones 10
+M+ Liga de Campeones 11
+M+ Liga de Campeones 12
+M+ Liga de Campeones 13
+M+ Liga de Campeones 2
+M+ Liga de Campeones 3
+M+ Liga de Campeones 4
+M+ Liga de Campeones 5
+M+ Liga de Campeones 6
+M+ Liga de Campeones 7
+M+ Liga de Campeones 8
+M+ Liga de Campeones 9
+M+ ORIGINALES
+M+ Originales
+M+ PLUS
+M+ PLUS +
+M+ PLUS LaLiga
+M+ PLUS+
+M+ Plus+
+M+ PopUp
+M+ PopUp 1
+M+ PopUp 2
+M+ Romance
+M+ Series
+M+ Terror
+M+ VAMOS FHD
+M+ VAMOS FHD (FIBRA)
+M+ VAMOS FHD (OP B)
+M+ Vamos
+M+ Vamos 2
+M+ Vamos 2 FHD
+M+ Vamos 2 HD
+M+ Vamos 3
+M+ Wéstern
+M+ Ñ
+M+: FIGHT TIME FHD
+M. LALIGA HDR
+MOVISTAR PLUS +
+MOVISTAR PLUS +  FHD
+MOVISTAR PLUS HD
+MULTIDEPORTES INFO
+Mega
+Movistar Cine Español - New Era III ...eca
+Movistar Deportes - New Era III ...b47
+Movistar LaLiga
+Movistar Plus
+Movistar+
+Multicinema
+NBC UNIVERSO
+NEOX  HD
+NEOX HD
+NICKELODEON FHD
+NICKELODEON HD
+NOVA FHD
+NOVA HD
+Nat Geo
+Nat Geo Wild
+Nat Geograph
+Nat Geographic
+NatGeo Mundo
+NatGeo Mundo HD
+National Geographic
+Neox
+Nova
+Odisea
+Orange DAZ Baloncesto 2
+Orange DAZ Baloncesto 2 FHD
+Orange DAZ Baloncesto 3
+Orange DAZ Baloncesto 3 FHD
+Orange |DAZN Baloncesto FHD
+PARAMOUNT CHANNEL
+PARAMOUNT CHANNEL FHD
+PARAMOUNT CHANNEL HD
+PRIMIRA FEDERACION HD
+PRIMIRA Federación
+Paramount+ UFC
+Premier Sports 1
+Premier Sports 2
+Primera Federación
+R. Madrid TV
+REAL MADRID FHD
+REAL MADRID TV
+REPLAY
+RFEF TV
+Real Madrid
+Real Madrid TV
+Real Madrid TV FHD
+SEGUNDA ES 1
+SEGUNDA ES 1 FHD
+SEGUNDA ES 2
+SEGUNDA ES 2 FHD
+SEGUNDA ES 3
+SEGUNDA ES 3 FHD
+SKY SP0RTS 16
+SPACE FHD
+STAR CHANNEL HD
+STAR CHANNEL HD (DTV)
+STAR Channel
+STAR Channel (FOX)
+STAR TVE
+STAR TVE FHD
+SYFY
+Sci Fi
+Sci-Fi
+SciFi
+Sky Showtime
+Sky Showtime 1
+SkyShowtime
+Smithsonian Channel HD
+Somos
+Star
+Star TVE
+Sundance
+Sundance TV
+TCM
+TCM HD
+TELECINCO FHD
+TELECINCO HD
+TELECINCO SD
+TELEDEPORTES
+TELEDEPORTES FHD
+TELEDEPORTES HD
+TEN SD
+THE WEATHER CHANNEL
+TITAN CHANNEL HD
+TLC
+Tele Cinco
+Telecinco
+Teledeporte
+Teledeportes
+Ten
+Tennis Channel
+Trece
+Trece TV
+TreceTV
+UFC Fight Pass
+UNIVERSAL CINEMA
+UNIVERSAL HD
+UNIVERSAL HD (DTV)
+UNIVERSAL PREMIERE HD
+UNIVERSAL REALITY
+VAMOS 3
+VAMOS HD
+VAMOS SD
+WARNER FHD
+Warner
+Warner TV
+XTRM
+[ES] M+ ORIGINALES  HD 720P
+▫️Eurosport 1
+▫️Eurosport 2
+🇪🇸🇪🇸🇪🇸 Dazn Liga 🇪🇸🇪🇸🇪🇸
+🏁🏁🏁DAZN MOTOGP🏁🏁🏁
+🔹Movistar Cine Estrenos
+🔹Movistar Vamos
+🔹🔸🔹🔸🔹🔸🔹
+# examples from the manifest's comments
+🄼🄾🅅🄸🅂🅃🄰🅁 LALIGA
+🇪🇸 ⚽ DAZN F1 🔹
+ES: DAZN 1
+ES| DAZN 2
+|ES| DAZN 3
+(ES) DAZN 4
+[ES] M+ Golf
+ESP | Eurosport 1
+ES-C| M+ Deportes
+ES-DG| M+ Vamos
+DAZN LaLiga (En pruebas)
+M+ LaLiga 2 [EN PRUEBAS]
+M+ LaLiga 3 - (En pruebas)
+M+ LaLiga 4 -[EN PRUEBAS]
+M+ LaLiga 5 -   |en pruebas|
+CINE | M+ Drama
+ᴏʀᴀɴɢᴇ | DAZN LaLiga
+M+ | Liga de Campeones 3
+#VAMOS
+Liga de Campeones 2K
+DAZN F1 [480p]
+DAZN 1 [4K-Q]
+DAZN 2 [LIVEEVENT]
+M+ LaLiga 6 | Credit: LaLiga
+M+ Deportes 2 - New Loop
+M+ Deportes 3 --> NEW ERA
+DAZN MotoGP Shickat
+DAZN LaLiga 2 -- elcano
+DAZN LaLiga 3 ...af8
+Teledeporte (SOLO EVENTOS)
+Eurosport 2 (DETENIDO)
+La 1 | SAT
+La 2 (SAT.)
+Antena 3 (LOW)
+Cuatro (Fibra)
+Telecinco (down)
+La Sexta | FIBRA
+24H | M.A.
+DAZN F1 OP 1
+SKY SHOWTIME|1
+Primera Federacion
+National Geographic Wild
+DAZN 4 by @someone
+DAZN Baloncesto ***
+STAR TVE
+Teledeporte Spain
+ACCION por M+
+CINE ESPAÑOL | M+
+MOVISTAR LA LIGA FHD
+⚽M. LALIGA HDR
+M.ACCION
+M Liga de Campeones 4
+M+Comedia
+M+ Cine Comedia
+M+ CINE ESPAÑOL
+LALIGA TV 2
+DZN L.L!G 2
+DZN L@L!G@
+M+ LIGA 2
+LIGA HYPERMOTION 4
+LALIGA TV HYPERMOTION 5
+LaLiga Hypermotion M2
+LIGA DE CAMPEONES 5
+M+ LCAMPEONES 6
+L. CAMPEONES 7
+BALONCESTO POR M+ 1
+Deportes Vamos 2
+M+ Deportes Vamos 3
+MOTO GP
+FORMULA 1
+FÓRMULA 1
+DAZN BAR 1
+DAZN BAR 2
