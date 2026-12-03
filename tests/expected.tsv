@@ -317,6 +317,7 @@ ES-  DAZN F1® FHD	DAZN F1
 ES-  DAZN F1® HD	DAZN F1
 ES-  DAZN F1® SD	DAZN F1
 ES-  DEUTSCHE WELLE (VDF)	-
+ES-  DISNEY JUNIOR (VDF)	Disney Junior
 ES-  DIVINITY (VDF)	Divinity
 ES-  DKISS (VDF)	DKISS
 ES-  DMAX (VDF)	DMAX
@@ -354,9 +355,9 @@ ES-  Teledeporte (VDF)	Teledeporte
 ES-  VE PLUS (VDF)	-
 ES-  Vin TV (VDF)	-
 ES-  Warner TV HD (VDF)	Warner TV
-ES- Red Bull TV FHD	-
-ES- Red Bull TV HD	-
-ES- Red Bull TV SD	-
+ES- Red Bull TV FHD	Red Bull TV
+ES- Red Bull TV HD	Red Bull TV
+ES- Red Bull TV SD	Red Bull TV
 ES- Tennis Channel	Tennis Channel
 ES-C| M+ Deportes	M+ Deportes
 ES-DG| M+ Vamos	M+ Vamos
@@ -423,9 +424,10 @@ ES: DECASA	-
 ES: DESCUBRE TIVIFY	-
 ES: DEUTSCHE WELLE	-
 ES: DFB PLAY TV	-
-ES: DISNEYJR  SD	-
-ES: DISNEYJR FHD	-
-ES: DISNEYJR HD	-
+ES: DISNEY JUNIOR	Disney Junior
+ES: DISNEYJR  SD	Disney Junior
+ES: DISNEYJR FHD	Disney Junior
+ES: DISNEYJR HD	Disney Junior
 ES: DISTRITO TV	-
 ES: DOCTOR WHO	-
 ES: ECUAVISA	-
@@ -469,8 +471,8 @@ ES: NBA REPLAY 3 (EN)	-
 ES: NBA REPLAY 4 (EN)	-
 ES: NBA REPLAY 5 (EN)	-
 ES: NEWSMAX TV	-
-ES: NICKELODEON  SD	-
-ES: NICKELODEON FHD	-
+ES: NICKELODEON  SD	Nickelodeon
+ES: NICKELODEON FHD	Nickelodeon
 ES: OUTTV	-
 ES: PARAMOUNT CHANNEL	-
 ES: PARAMOUNT NETWORK	-
@@ -479,9 +481,9 @@ ES: PLANET HORROR	-
 ES: POCOYO	-
 ES: PRO TV	-
 ES: QWEST TV	-
-ES: RED BULL TV	-
-ES: RED BULL TV FHD	-
-ES: RED BULL TV HD	-
+ES: RED BULL TV	Red Bull TV
+ES: RED BULL TV FHD	Red Bull TV
+ES: RED BULL TV HD	Red Bull TV
 ES: RFEF TV 1 FHD	-
 ES: RFEF TV 10 FHD	-
 ES: RFEF TV 2 FHD	-
@@ -597,7 +599,7 @@ ES_Paramount Network	-
 ES_People Are Awesome	-
 ES_Pocoyó	-
 ES_Qwest TV	-
-ES_Red Bull TV	-
+ES_Red Bull TV	Red Bull TV
 ES_SIC Noticias	-
 ES_Super 3-33	-
 ES_TAC 12	-
@@ -653,9 +655,9 @@ ES| DAZN Moto GP SD	DAZN MotoGP
 ES| DKISS FHD	DKISS
 ES| DKISS HD	DKISS
 ES| DKISS SD	DKISS
-ES| DisneyJr FHD	-
-ES| DisneyJr HD	-
-ES| DisneyJr SD	-
+ES| DisneyJr FHD	Disney Junior
+ES| DisneyJr HD	Disney Junior
+ES| DisneyJr SD	Disney Junior
 ES| Divinity FHD	Divinity
 ES| Divinity HD	Divinity
 ES| Divinity SD	Divinity
@@ -721,9 +723,9 @@ ES| M LALIGA SD	M+ LaLiga
 ES| Neox FHD	Neox
 ES| Neox HD	Neox
 ES| Neox SD	Neox
-ES| Nickelodeon FHD	-
-ES| Nickelodeon HD	-
-ES| Nickelodeon SD	-
+ES| Nickelodeon FHD	Nickelodeon
+ES| Nickelodeon HD	Nickelodeon
+ES| Nickelodeon SD	Nickelodeon
 ES| Nova FHD	Nova
 ES| Nova HD	Nova
 ES| Nova SD	Nova
@@ -779,9 +781,9 @@ ES|| Dark(ZAP) HD	DARK
 ES|| Discovery Channel (ZAP) SD	Discovery Channel
 ES|| Discovery Channel(ZAP) FHD	Discovery Channel
 ES|| Discovery Channel(ZAP) HD	Discovery Channel
-ES|| Disneyjr (ZAP) SD	-
-ES|| Disneyjr(ZAP) FHD	-
-ES|| Disneyjr(ZAP) HD	-
+ES|| Disneyjr (ZAP) SD	Disney Junior
+ES|| Disneyjr(ZAP) FHD	Disney Junior
+ES|| Disneyjr(ZAP) HD	Disney Junior
 ES|| Divinity (ZAP) SD	Divinity
 ES|| Divinity(ZAP) FHD	Divinity
 ES|| Divinity(ZAP) HD	Divinity
@@ -831,8 +833,8 @@ ES|| Nat Geographic(ZAP) HD	National Geographic
 ES|| Neox (ZAP) SD	Neox
 ES|| Neox(ZAP) FHD	Neox
 ES|| Neox(ZAP) HD	Neox
-ES|| Nickelodeon (ZAP) SD	-
-ES|| Nickelodeon(ZAP) FHD	-
+ES|| Nickelodeon (ZAP) SD	Nickelodeon
+ES|| Nickelodeon(ZAP) FHD	Nickelodeon
 ES|| Nova (ZAP) SD	Nova
 ES|| Nova(ZAP) FHD	Nova
 ES|| Nova(ZAP) HD	Nova
@@ -895,12 +897,12 @@ FUTBOL DZ ES	DAZN LaLiga
 FUTBOL DZ ES  1 FHD	DAZN LaLiga
 FUTBOL DZ ES 2	DAZN LaLiga 2
 FUTBOL DZ ES 2 FHD	DAZN LaLiga 2
-FUTBOL ES	-
-FUTBOL ES 2	-
-FUTBOL ES 2  FHD	-
-FUTBOL ES 3	-
-FUTBOL ES 3 FHD	-
-FUTBOL ES FHD	-
+FUTBOL ES	M+ LaLiga
+FUTBOL ES 2	M+ LaLiga 2
+FUTBOL ES 2  FHD	M+ LaLiga 2
+FUTBOL ES 3	M+ LaLiga 3
+FUTBOL ES 3 FHD	M+ LaLiga 3
+FUTBOL ES FHD	M+ LaLiga
 FX HD (DTV)	-
 Fight Box HD	-
 Film+	Film+
@@ -1140,7 +1142,7 @@ M+ Vamos 3	M+ Vamos 3
 M+ Wéstern	M+ Wéstern
 M+ | Liga de Campeones 3	M+ Liga de Campeones 3
 M+ Ñ	M+ Cine Español
-M+: FIGHT TIME FHD	-
+M+: FIGHT TIME FHD	Fight Time
 M+Comedia	M+ Comedia
 M. LALIGA HDR	M+ LaLiga
 M.ACCION	M+ Acción
@@ -1160,8 +1162,8 @@ Multicinema	-
 NBC UNIVERSO	-
 NEOX  HD	Neox
 NEOX HD	Neox
-NICKELODEON FHD	-
-NICKELODEON HD	-
+NICKELODEON FHD	Nickelodeon
+NICKELODEON HD	Nickelodeon
 NOVA FHD	Nova
 NOVA HD	Nova
 Nat Geo	National Geographic
@@ -1198,12 +1200,12 @@ RFEF TV	RFEF TV
 Real Madrid	Real Madrid TV
 Real Madrid TV	Real Madrid TV
 Real Madrid TV FHD	Real Madrid TV
-SEGUNDA ES 1	-
-SEGUNDA ES 1 FHD	-
-SEGUNDA ES 2	-
-SEGUNDA ES 2 FHD	-
-SEGUNDA ES 3	-
-SEGUNDA ES 3 FHD	-
+SEGUNDA ES 1	LaLiga Hypermotion
+SEGUNDA ES 1 FHD	LaLiga Hypermotion
+SEGUNDA ES 2	LaLiga Hypermotion 2
+SEGUNDA ES 2 FHD	LaLiga Hypermotion 2
+SEGUNDA ES 3	LaLiga Hypermotion 3
+SEGUNDA ES 3 FHD	LaLiga Hypermotion 3
 SKY SHOWTIME|1	SkyShowtime
 SKY SP0RTS 16	-
 SPACE FHD	-
