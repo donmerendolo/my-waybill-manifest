@@ -89,9 +89,9 @@ spec:
       priorities:
         m3u:
           "iptv-legacy4k": 230
-          "iptv-gladiador": 220
           "lp-shickat": 210
           "web-shickat": 200
+          "iptv-infinitavision": 220
           "ipfs-elcano-1": 190
           "ipfs-elcano-2": 180
           "lp-mamandurrias": 170
@@ -102,7 +102,7 @@ spec:
           "lp-nanostreams": 120
           "lp-nanoworld-2": 110
           "lp-matteo": 100
-          "iptv-infinitavision": 90
+          "iptv-gladiador": 90
           "lp-ordonez": 80
           "iptv-ordonez": 70
           "lp-ordonez-http": 60
