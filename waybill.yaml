@@ -434,6 +434,12 @@ spec:
                       action: replace
                       pattern: "(?i)^DAZN BAR (\\d+)"
                       replacement: "DAZN $1 Bar"
+                    # synonym: disguised "FUTBOL DZ ES 2" -> "DAZN LaLiga 2"
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: "(?i)^FUTBOL DZ ES\\b"
+                      replacement: "DAZN LaLiga"
                     # synonym: "MOVISTAR PLUS", "M+ PLUS +", "M+", "Movistar+" -> "Movistar Plus+"
                     - type: regex
                       field: name
