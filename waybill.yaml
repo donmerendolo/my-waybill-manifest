@@ -85,6 +85,7 @@ spec:
       priorities:
         m3u:
           "iptv-legacy4k": 220
+          "iptv-gladiador": 215
           "lp-shickat": 210
           "web-shickat": 200
           "ipfs-elcano-1": 190
@@ -225,6 +226,13 @@ spec:
                       field: name
                       action: replace
                       pattern: "\\s*\\[[^\\[\\]]*(?:\\[[^\\[\\]]*\\][^\\[\\]]*)*\\]"
+                      replacement: ""
+                    # remove the bracket a quality tag leaves, and backup tags:
+                    # "ES: (FHD) DAZN 1" (now "() DAZN 1"), "(HD REPUESTO2) DAZN LALIGA"
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: "(?i)\\(\\s*(REPUESTO\\d*)?\\s*\\)"
                       replacement: ""
                     # remove credits: "| Credit: LaLiga"
                     - type: regex
@@ -1831,7 +1839,11 @@ spec:
               channelNumber: 137
               matchers:
                 - <<: *match
-                  values: ["Warner TV"]
+                  values: ["Warner TV", "Warner"]
+                # raw name (no clean steps): a likely Latin American feed (iptv-infinitavision)
+                - type: exactMatch
+                  action: drop
+                  values: ["WARNER FHD"]
               transformers:
                 - type: setMetadata
                   name: "Warner TV"
