@@ -84,8 +84,8 @@ spec:
       orderStreamsBy: [priority, quality]
       priorities:
         m3u:
-          "iptv-legacy4k": 220
-          "iptv-gladiador": 215
+          "iptv-legacy4k": 230
+          "iptv-gladiador": 220
           "lp-shickat": 210
           "web-shickat": 200
           "ipfs-elcano-1": 190
