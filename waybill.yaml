@@ -88,29 +88,29 @@ spec:
       orderStreamsBy: [priority, quality]
       priorities:
         m3u:
-          "iptv-legacy4k": 230
-          "lp-shickat": 210
-          "web-shickat": 200
-          "iptv-infinitavision": 220
-          "ipfs-elcano-1": 190
-          "ipfs-elcano-2": 180
-          "lp-mamandurrias": 170
-          "lp-icastresana": 160
-          "lp-euphorbia-helioscopia-2": 150
-          "lp-euphorbia-helioscopia": 140
-          "lp-nanobox": 130
-          "lp-nanostreams": 120
-          "lp-nanoworld-2": 110
-          "lp-matteo": 100
-          "iptv-gladiador": 90
-          "lp-ordonez": 80
-          "iptv-ordonez": 70
-          "lp-ordonez-http": 60
-          "lp-elcano": 50
-          "lp-tokyo": 40
-          "lp-culogarto": 30
-          "lp-mix": 20
-          "ipfs-mix": 10
+          "lp-shickat": 230
+          "web-shickat": 220
+          "ipfs-elcano-1": 200
+          "ipfs-elcano-2": 190
+          "lp-mamandurrias": 180
+          "lp-icastresana": 170
+          "lp-euphorbia-helioscopia-2": 160
+          "lp-euphorbia-helioscopia": 150
+          "lp-nanobox": 140
+          "lp-nanostreams": 130
+          "lp-nanoworld-2": 120
+          "lp-matteo": 110
+          "iptv-legacy4k": 100
+          "iptv-infinitavision": 90
+          "iptv-gladiador": 80
+          "lp-ordonez": 70
+          "iptv-ordonez": 60
+          "lp-ordonez-http": 50
+          "lp-elcano": 40
+          "lp-tokyo": 30
+          "lp-culogarto": 20
+          "lp-mix": 10
+          "ipfs-mix": 0
         # Points by quality tag in the stream's original name (before the
         # "clean" steps remove it). A tag counts only as a whole word, ignoring
         # case and decorated letters (🄵🄷🄳 = FHD): HD does not count inside
