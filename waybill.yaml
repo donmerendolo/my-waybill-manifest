@@ -103,14 +103,15 @@ spec:
           "iptv-legacy4k": 100
           "iptv-infinitavision": 90
           "iptv-gladiador": 80
-          "lp-ordonez": 70
-          "iptv-ordonez": 60
-          "lp-ordonez-http": 50
-          "lp-elcano": 40
-          "lp-tokyo": 30
-          "lp-culogarto": 20
-          "lp-mix": 10
-          "ipfs-mix": 0
+          "iptv-195": 70
+          "lp-ordonez": 60
+          "iptv-ordonez": 50
+          "lp-ordonez-http": 40
+          "lp-elcano": 30
+          "lp-tokyo": 20
+          "lp-culogarto": 10
+          "lp-mix": 0
+          "ipfs-mix": -10
         # Points by quality tag in the stream's original name (before the
         # "clean" steps remove it). A tag counts only as a whole word, ignoring
         # case and decorated letters (🄵🄷🄳 = FHD): HD does not count inside
