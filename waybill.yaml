@@ -88,23 +88,19 @@ spec:
       orderStreamsBy: [priority, quality]
       priorities:
         m3u:
-          "lp-shickat": 180
-          "web-shickat": 170
-          "ipfs-elcano-1": 160
-          "ipfs-elcano-2": 150
-          "lp-mamandurrias": 140
-          "lp-icastresana": 130
-          "lp-euphorbia-helioscopia-2": 120
-          "lp-euphorbia-helioscopia": 110
-          "lp-nanobox": 100
-          "lp-nanostreams": 90
-          "lp-nanoworld-2": 80
-          "lp-matteo": 70
-          "iptv-legacy4k": 60
-          "iptv-infinitavision": 50
-          "iptv-qy95": 40
-          "iptv-gladiador": 30
-          "iptv-195": 20
+          "lp-shickat": 140
+          "web-shickat": 130
+          "iptv-qy95": 120
+          "ipfs-elcano-1": 110
+          "ipfs-elcano-2": 100
+          "lp-mamandurrias": 90
+          "lp-icastresana": 80
+          "lp-euphorbia-helioscopia-2": 70
+          "lp-euphorbia-helioscopia": 60
+          "lp-nanobox": 50
+          "lp-nanostreams": 40
+          "lp-nanoworld-2": 30
+          "lp-matteo": 20
           "lp-ordonez": 10
           # dejamos el 0 para las fuentes que no tienen prioridad puesta todavia
           "iptv-ordonez": -10
