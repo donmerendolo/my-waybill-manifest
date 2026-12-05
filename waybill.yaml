@@ -168,11 +168,11 @@ spec:
                     # decorated letters to plain text: 🄼🄾🅅🄸🅂🅃🄰🅁 -> MOVISTAR (before removing emoji)
                     - type: normalizeUnicode
                       field: name
-                    # remove emoji and flags (🇪🇸, ⚽, 🔹, ...)
+                    # remove emoji, flags and bullets (🇪🇸, ⚽, 🔹, •, ...)
                     - type: regex
                       field: name
                       action: replace
-                      pattern: "[\\U0001F000-\\U0001FAFF\\u2600-\\u27BF\\u2B00-\\u2BFF\\u2190-\\u21FF\\u2300-\\u23FF\\u25A0-\\u25C7\\u25C9-\\u25FF\\u22C6\\uFE0F\\u200D\\u20E3]"
+                      pattern: "[\\U0001F000-\\U0001FAFF\\u2600-\\u27BF\\u2B00-\\u2BFF\\u2190-\\u21FF\\u2300-\\u23FF\\u25A0-\\u25C7\\u25C9-\\u25FF\\u22C6\\uFE0F\\u200D\\u20E3\\u2022]"
                       replacement: " "
                     # remove a country prefix: "ES: ", "ES| ", "|ES|", "(ES)", "[ES]",
                     # "ESP | ", "ES-C| ", "ES-DG| "
@@ -276,11 +276,11 @@ spec:
                       action: replace
                       pattern: "(?i)\\s*\\|\\s*(SAT|FIBRA|M\\.A)\\.?(?=\\s|$)|\\s*\\(\\s*(SAT|LOW|FIBRA|DOWN)\\.?\\s*\\)"
                       replacement: ""
-                    # remove an option tag: "DAZN F1 OP 1"
+                    # remove an option tag: "DAZN F1 OP 1", "DAZN La Liga OPC4"
                     - type: regex
                       field: name
                       action: replace
-                      pattern: "(?i)\\s+OP\\s*\\d+\\s*$"
+                      pattern: "(?i)\\s+OPC?\\s*\\d+\\s*$"
                       replacement: ""
                     # "SKY SHOWTIME|1" -> "SKY SHOWTIME 1"
                     - type: regex
@@ -306,12 +306,13 @@ spec:
                       action: replace
                       pattern: "\\*+\\s*$"
                       replacement: ""
-                    # remove provider tags at the end: "La 1 TVE", "Teledeporte Spain", "(ES)"
-                    # (but not the TVE of "Star TVE")
+                    # remove provider tags at the end: "La 1 TVE", "Teledeporte Spain", "(ES)",
+                    # "Antena 3 ES", "Real Madrid TV. ES" (but not the TVE of "Star TVE",
+                    # nor the ES of the disguised "FUTBOL ES", "FUTBOL DZ ES")
                     - type: regex
                       field: name
                       action: replace
-                      pattern: "(?i)(?<!\\bStar)\\s+(Spain|TVE|\\(ES\\))\\s*$"
+                      pattern: "(?i)(?<!\\bStar)(?<!\\bFUTBOL)(?<!\\bDZ)\\.?\\s+(Spain|TVE|ES|\\(ES\\))\\s*$"
                       replacement: ""
                     # collapse repeated spaces again (removals above leave gaps)
                     - type: regex
@@ -384,7 +385,7 @@ spec:
                     - type: regex
                       field: name
                       action: replace
-                      pattern: "(?i)^((La)?LIGA\\s+)?HYPERMOTION\\b"
+                      pattern: "(?i)^(M\\+\\s+)?((La)?LIGA\\s+)?HYPERMOTION\\b"
                       replacement: "LaLiga Hypermotion"
                     # synonym: LaLiga Hypermotion M2 -> LaLiga Hypermotion 2
                     - type: regex
@@ -434,6 +435,12 @@ spec:
                       action: replace
                       pattern: "(?i)^DAZN BAR (\\d+)"
                       replacement: "DAZN $1 Bar"
+                    # synonym: "ACB League 2" -> "DAZN Baloncesto 2"
+                    - type: regex
+                      field: name
+                      action: replace
+                      pattern: "(?i)^ACB League\\b"
+                      replacement: "DAZN Baloncesto"
                     # synonym: disguised "FUTBOL DZ ES 2" -> "DAZN LaLiga 2"
                     - type: regex
                       field: name
@@ -504,7 +511,7 @@ spec:
                 "11cbb5346d28": -1000  # da señal pero en una carrera se veia el placeholder en vez de la carrera
               matchers:
                 - <<: *match
-                  values: ["DAZN MotoGP"]
+                  values: ["DAZN MotoGP", "MotoGP"]
               transformers:
                 - type: setMetadata
                   name: "DAZN MotoGP"
@@ -1274,7 +1281,7 @@ spec:
               channelNumber: 77
               matchers:
                 - <<: *match
-                  values: ["GOL Play", "GOL"]
+                  values: ["GOL Play", "GOL", "GOL Play TV"]
               transformers:
                 - type: setMetadata
                   name: "GOL Play"
@@ -1284,7 +1291,7 @@ spec:
               channelNumber: 78
               matchers:
                 - <<: *match
-                  values: ["RFEF TV", "Primera Federación", "PRIMIRA Federación", "Canal 1 <1RFEF>", "Canal 2 <1RFEF>", "1° Federación", "1° Federación (LaLiga+)", "1° Federación (MOVISTAR+)"]
+                  values: ["RFEF TV", "RFEFTV", "Primera Federación", "PRIMIRA Federación", "Canal 1 <1RFEF>", "Canal 2 <1RFEF>", "1° Federación", "1° Federación (LaLiga+)", "1° Federación (MOVISTAR+)"]
               transformers:
                 - type: setMetadata
                   name: "RFEF TV"
@@ -1325,7 +1332,7 @@ spec:
               channelNumber: 82
               matchers:
                 - <<: *match
-                  values: ["Teledeporte", "Teledeportes"]
+                  values: ["Teledeporte", "Teledeportes", "TDP"]
               transformers:
                 - type: setMetadata
                   name: "Teledeporte"
@@ -1468,7 +1475,7 @@ spec:
               channelNumber: 97
               matchers:
                 - <<: *match
-                  values: ["Red Bull TV"]
+                  values: ["Red Bull TV", "Redbul"]
               transformers:
                 - type: setMetadata
                   name: "Red Bull TV"
@@ -1881,7 +1888,7 @@ spec:
               channelNumber: 137
               matchers:
                 - <<: *match
-                  values: ["Cosmo", "Cosmos"]
+                  values: ["Cosmo", "Cosmos", "Cosmopolitan"]
               transformers:
                 - type: setMetadata
                   name: "Cosmo"
@@ -2106,7 +2113,7 @@ spec:
               channelNumber: 158
               matchers:
                 - <<: *match
-                  values: ["Trece", "Trece TV", "TreceTV"]
+                  values: ["Trece", "Trece TV", "TreceTV", "13 TV"]
               transformers:
                 - type: setMetadata
                   name: "Trece"
@@ -2207,7 +2214,7 @@ spec:
               channelNumber: 167
               matchers:
                 - <<: *match
-                  values: ["Cuatro"]
+                  values: ["Cuatro", "La Cuatro"]
               transformers:
                 - type: setMetadata
                   name: "Cuatro"
