@@ -88,29 +88,29 @@ spec:
       orderStreamsBy: [priority, quality]
       priorities:
         m3u:
-          "lp-shickat": 150
-          "web-shickat": 140
-          "iptv-qy95": 130
-          "ipfs-elcano-1": 120
-          "ipfs-elcano-2": 110
-          "lp-mamandurrias": 100
-          "lp-icastresana": 90
-          "lp-euphorbia-helioscopia-2": 80
-          "lp-euphorbia-helioscopia": 70
-          "lp-nanobox": 60
-          "lp-nanostreams": 50
-          "lp-nanoworld-2": 40
-          "lp-miriam": 30
-          "lp-matteo": 20
-          "lp-ordonez": 10
+          "01-lp-shickat": 160
+          "02-web-shickat": 150
+          "iptv-qy95": 140
+          "03-ipfs-elcano-1": 130
+          "04-ipfs-elcano-2": 120
+          "05-lp-euphorbia-helioscopia": 110
+          "06-lp-euphorbia-helioscopia-2": 100
+          "07-lp-icastresana": 90
+          "08-lp-ordonez": 80
+          "09-lp-miriam": 70
+          "10-lp-mamandurrias": 60
+          "11-lp-mix": 50
+          "12-lp-nanostreams": 40
+          "13-lp-nanoworld-2": 30
+          "14-lp-matteo": 20
+          "15-lp-nanobox": 10
           # dejamos el 0 para las fuentes que no tienen prioridad puesta todavia
           "iptv-ordonez": -10
           "lp-ordonez-http": -20
           "lp-elcano": -30
           "lp-tokyo": -40
           "lp-culogarto": -50
-          "lp-mix": -60
-          "ipfs-mix": -70
+          "ipfs-mix": -60
         # Points by quality tag in the stream's original name (before the
         # "clean" steps remove it). A tag counts only as a whole word, ignoring
         # case and decorated letters (🄵🄷🄳 = FHD): HD does not count inside
