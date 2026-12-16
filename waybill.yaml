@@ -113,13 +113,14 @@ spec:
           "22-lp-culogarto": 20
           "23-lp-codigos-mylinkpaste": 10
           # dejamos el 0 para las fuentes que no tienen prioridad puesta todavia
-          "iptv-culogarto-deportes": -10
-          "iptv-culogarto-canales": -20
-          "iptv-ordonez": -30
-          "lp-lucas-tvgram": -40
-          "lp-cine-tvgram": -50
-          "lp-recursos-tvgram": -60
-          "ipfs-mix": -70
+          "ace-index": -10
+          "iptv-culogarto-deportes": -20
+          "iptv-culogarto-canales": -30
+          "iptv-ordonez": -40
+          "lp-lucas-tvgram": -50
+          "lp-cine-tvgram": -60
+          "lp-recursos-tvgram": -70
+          "ipfs-mix": -80
         # Points by quality tag in the stream's original name (before the
         # "clean" steps remove it). A tag counts only as a whole word, ignoring
         # case and decorated letters (🄵🄷🄳 = FHD): HD does not count inside
