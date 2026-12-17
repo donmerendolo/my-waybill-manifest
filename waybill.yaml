@@ -88,39 +88,40 @@ spec:
       orderStreamsBy: [priority, quality]
       priorities:
         m3u:
-          "01-lp-shickat": 240
-          "02-web-shickat": 230
-          "iptv-qy95": 220
-          "03-ipfs-elcano-1": 210
-          "04-ipfs-elcano-2": 200
-          "05-lp-elcano": 190
-          "06-lp-icastresana": 180
-          "07-lp-euphorbia-champions": 170
-          "08-lp-euphorbia-laliga": 160
-          "09-lp-euphorbia-f1": 150
-          "10-lp-euphorbia-motogp": 140
-          "11-lp-euphorbia-manos": 130
-          "12-lp-euphorbia-sencillo": 120
-          "13-lp-ordonez": 110
-          "14-lp-miriam": 100
-          "15-lp-linknova": 90
-          "16-lp-mamandurrias": 80
-          "17-lp-matteo": 70
-          "18-lp-nanostreams": 60
-          "19-lp-nanoworld": 50
-          "20-lp-nanobox": 40
-          "21-lp-cerberus": 30
-          "22-lp-culogarto": 20
-          "23-lp-codigos-mylinkpaste": 10
+          "01-lp-shickat-2": 250
+          "02-lp-shickat": 240
+          "03-web-shickat": 230
+          "04-ipfs-elcano-1": 220
+          "05-ipfs-elcano-2": 210
+          "iptv-qy95": 200
+          "06-lp-elcano": 190
+          "07-lp-icastresana": 180
+          "08-lp-euphorbia-champions": 170
+          "09-lp-euphorbia-laliga": 160
+          "10-lp-euphorbia-f1": 150
+          "11-lp-euphorbia-motogp": 140
+          "12-lp-euphorbia-manos": 130
+          "13-lp-euphorbia-sencillo": 120
+          "14-lp-ordonez": 110
+          "15-lp-miriam": 100
+          "16-lp-linknova": 90
+          "17-lp-mamandurrias": 80
+          "18-lp-matteo": 70
+          "19-lp-nanostreams": 60
+          "20-lp-nanoworld": 50
+          "21-lp-nanobox": 40
+          "22-lp-cerberus": 30
+          "23-lp-culogarto": 20
+          "24-lp-codigos-mylinkpaste": 10
           # dejamos el 0 para las fuentes que no tienen prioridad puesta todavia
           "ace-index": -10
           "iptv-culogarto-deportes": -20
           "iptv-culogarto-canales": -30
           "iptv-ordonez": -40
-          "lp-lucas-tvgram": -50
-          "lp-cine-tvgram": -60
-          "lp-recursos-tvgram": -70
-          "ipfs-mix": -80
+          "25-ipfs-mix": -50
+          "26-lp-cine-tvgram": -60
+          "27-lp-lucas-tvgram": -70
+          "28-lp-recursos-tvgram": -80
         # Points by quality tag in the stream's original name (before the
         # "clean" steps remove it). A tag counts only as a whole word, ignoring
         # case and decorated letters (🄵🄷🄳 = FHD): HD does not count inside
