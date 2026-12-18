@@ -88,12 +88,12 @@ spec:
       orderStreamsBy: [priority, quality]
       priorities:
         m3u:
-          "01-lp-shickat-2": 250
-          "02-lp-shickat": 240
-          "03-web-shickat": 230
-          "04-ipfs-elcano-1": 220
-          "05-ipfs-elcano-2": 210
-          "iptv-qy95": 200
+          "iptv-qy95": 250
+          "01-ipfs-elcano-1": 240
+          "02-ipfs-elcano-2": 230
+          "03-lp-shickat-2": 220
+          "04-web-shickat": 210
+          "05-lp-shickat": 200
           "06-lp-elcano": 190
           "07-lp-icastresana": 180
           "08-lp-euphorbia-champions": 170
