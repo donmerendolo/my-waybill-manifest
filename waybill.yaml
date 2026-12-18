@@ -94,25 +94,25 @@ spec:
           "03-lp-shickat-2": 220
           "04-web-shickat": 210
           "05-lp-shickat": 200
-          "06-lp-elcano": 190
-          "07-lp-icastresana": 180
-          "08-lp-euphorbia-champions": 170
-          "09-lp-euphorbia-laliga": 160
-          "10-lp-euphorbia-f1": 150
-          "11-lp-euphorbia-motogp": 140
-          "12-lp-euphorbia-manos": 130
-          "13-lp-euphorbia-sencillo": 120
-          "14-lp-ordonez": 110
-          "15-lp-miriam": 100
-          "16-lp-linknova": 90
-          "17-lp-mamandurrias": 80
-          "18-lp-matteo": 70
-          "19-lp-nanostreams": 60
-          "20-lp-nanoworld": 50
-          "21-lp-nanobox": 40
-          "22-lp-cerberus": 30
-          "23-lp-culogarto": 20
-          "24-lp-codigos-mylinkpaste": 10
+          "06-lp-icastresana": 190
+          "07-lp-euphorbia-champions": 180
+          "08-lp-euphorbia-laliga": 170
+          "09-lp-euphorbia-f1": 160
+          "10-lp-euphorbia-motogp": 150
+          "11-lp-euphorbia-manos": 140
+          "12-lp-euphorbia-sencillo": 130
+          "13-lp-ordonez": 120
+          "14-lp-miriam": 110
+          "15-lp-linknova": 100
+          "16-lp-mamandurrias": 90
+          "17-lp-matteo": 80
+          "18-lp-nanostreams": 70
+          "19-lp-nanoworld": 60
+          "20-lp-nanobox": 50
+          "21-lp-cerberus": 40
+          "22-lp-culogarto": 30
+          "23-lp-codigos-mylinkpaste": 20
+          "24-lp-elcano": 10
           # dejamos el 0 para las fuentes que no tienen prioridad puesta todavia
           "ace-index": -10
           "iptv-culogarto-deportes": -20
